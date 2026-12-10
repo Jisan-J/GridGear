@@ -1,30 +1,15 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { ReactNode } from 'react'
+import type { Metadata } from 'next'
+import { Navbar } from '@/components/navbar'
 
-import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import './globals.css'
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
+export const metadata: Metadata = {title:'GearGrid — Rent the right gear',description:'GearGrid equipment rental marketplace UI.'}
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
-    >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
-    </html>
-  )
+export default function RootLayout({children}:{children:ReactNode}) {
+  return <html lang="en"><body><div className="site">
+    <Navbar />
+    {children}
+  
+  </div></body></html>
 }

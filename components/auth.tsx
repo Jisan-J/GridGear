@@ -12,8 +12,26 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Label } from '@/components/ui/label'
 import { authClient } from '@/lib/auth-client'
 import { Button } from './ui/button'
+import { redirect } from 'next/navigation'
 
 export function Login() {
+  const handleSignIn = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const user = Object.fromEntries(formData.entries());
+
+
+    const { data, error } = await authClient.signIn.email({
+      email: user.email as string,
+      password: user.password as string,
+    });
+    console.log('Sign up response:', { data, error });
+
+    if (data) {
+      redirect('/');
+    }
+  }
   return (
     <main className="shell main">
       <Card className="auth glass padded">
@@ -25,18 +43,22 @@ export function Login() {
         />
 
         <div className="form-stack">
-          <Field label="Email">
-            <Input type="email" placeholder="alex@example.com" />
-          </Field>
+          <form onSubmit={handleSignIn}>
+            <Field label="Email">
+              <Input type="email" name='email' placeholder="alex@example.com" />
+            </Field>
 
-          <Field label="Password">
-            <Input type="password" placeholder="Enter your password" />
-          </Field>
+            <Field label="Password">
+              <Input type="password" name='password' placeholder="Enter your password" />
+            </Field>
 
-          <Action kind="primary">
-            Log in
-            <FiArrowRight size={17} className="shrink-0" aria-hidden="true" />
-          </Action>
+            <Button type="submit">
+
+              Log in
+              <FiArrowRight size={17} className="shrink-0" aria-hidden="true" />
+            </Button>
+
+          </form>
         </div>
 
         <div className="mt-4">
@@ -50,7 +72,7 @@ export function Login() {
 }
 
 export function Register() {
-  const [role, setRole] = useState('Rent equipment')
+  const [role, setRole] = useState('customer');
 
   const handleSignUp = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -59,10 +81,11 @@ export function Register() {
     const user = Object.fromEntries(formData.entries());
 
 
-     const { data, error } = await authClient.signUp.email({
-      name:user.name as string,
-      email:user.email as string,
-      password:user.password as string,
+    const { data, error } = await authClient.signUp.email({
+      name: user.name as string,
+      email: user.email as string,
+      password: user.password as string,
+      image: user.image as string,
       role,
     });
 
@@ -83,15 +106,19 @@ export function Register() {
           <form onSubmit={handleSignUp}>
 
             <Field label="Full name">
-              <Input type="text" name='name' placeholder="Alex Morgan" />
+              <Input type="text" name='name' placeholder="Alex Morgan" required />
             </Field>
 
             <Field label="Email">
-              <Input type="email" name='email' placeholder="alex@example.com" />
+              <Input type="email" name='email' placeholder="alex@example.com" required />
             </Field>
 
             <Field label="Password">
-              <Input type="password" name='password' placeholder="Choose a password" />
+              <Input type="password" name='password' placeholder="Choose a password" required />
+
+            </Field>
+            <Field label="Image URL">
+              <Input type="url" name='image' placeholder="profile image url (optional)" />
             </Field>
 
             {/* Account Role Selection */}
@@ -104,15 +131,15 @@ export function Register() {
                 className="grid grid-cols-2 gap-3"
               >
                 <div className="flex items-center gap-2 rounded-lg border p-3">
-                  <RadioGroupItem value="customer" id="rent" />
-                  <Label htmlFor="rent" className="cursor-pointer">
+                  <RadioGroupItem value="customer" id="customer" />
+                  <Label htmlFor="customer" className="cursor-pointer" >
                     customer
                   </Label>
                 </div>
 
                 <div className="flex items-center gap-2 rounded-lg border p-3">
-                  <RadioGroupItem value="owner" id="list" />
-                  <Label htmlFor="list" className="cursor-pointer">
+                  <RadioGroupItem value="owner" id="owner" />
+                  <Label htmlFor="owner" className="cursor-pointer">
                     owner
                   </Label>
                 </div>
