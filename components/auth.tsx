@@ -11,13 +11,32 @@ import { Input } from '@/components/ui/input'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Label } from '@/components/ui/label'
 import { toast } from 'sonner'
-import { authClient } from '@/lib/auth-client'
+import { authClient, signIn } from '@/lib/auth-client'
 import { Button } from './ui/button'
 import { useRouter } from 'next/navigation'
+import { FaGoogle } from 'react-icons/fa'
+
+const handleGoogleSignIn = async () => {
+  try {
+    const { error } = await signIn.social({
+      provider: 'google',
+      callbackURL: '/',
+    })
+
+    if (error) {
+      toast.error(error.message || 'Google sign-in failed. Check the OAuth configuration.')
+    }
+  } catch (error) {
+    toast.error(
+      error instanceof Error
+        ? error.message
+        : 'Google sign-in request failed. Check the OAuth configuration.',
+    )
+  }
+}
 
 export function Login() {
   const router = useRouter()
-
   const handleSignIn = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -56,10 +75,18 @@ export function Login() {
               <Input type="password" name='password' placeholder="Enter your password" />
             </Field>
 
-            <Button type="submit">
+            <Button type="submit" className='my-4'>
 
               Log in
               <FiArrowRight size={17} className="shrink-0" aria-hidden="true" />
+            </Button>
+            <Button
+              type="button"
+              onClick={handleGoogleSignIn}
+              className="w-full"
+            >
+              <FaGoogle />
+              Continue with Google
             </Button>
 
           </form>
@@ -169,9 +196,18 @@ export function Register() {
             </div>
 
 
-            <Button type="submit">
+            <Button type="submit" className='my-4'>
               Create account
               <FiArrowRight size={17} className="shrink-0" aria-hidden="true" />
+            </Button>
+
+            <Button
+              type="button"
+              onClick={handleGoogleSignIn}
+              className="w-full"
+            >
+              <FaGoogle />
+              Continue with Google
             </Button>
           </form>
         </div>
