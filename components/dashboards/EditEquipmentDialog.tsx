@@ -12,7 +12,9 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog";
-
+import { updateEquipment } from "@/lib/action/curd-action";
+import { toast } from "sonner";
+import { Loader2 } from "lucide-react";
 import {
     Select,
     SelectContent,
@@ -54,7 +56,7 @@ export default function EditEquipmentDialog({
 }: {
     equipment: EquipmentDataType;
 }) {
-
+    const [loading, setLoading] = useState(false);
     const [open, setOpen] = useState(false);
 
     const [formData, setFormData] = useState(equipment);
@@ -72,7 +74,42 @@ export default function EditEquipmentDialog({
                     : value,
         }));
     };
+    const handleUpdate = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setLoading(true);
 
+        const updatedData = {
+            name: formData.name,
+            description: formData.description,
+            category: formData.category,
+            rentalPrice: formData.rentalPrice,
+            rentalType: formData.rentalType,
+            location: formData.location,
+            availableQuantity: formData.availableQuantity,
+            image: formData.image,
+            termsAndConditions: formData.termsAndConditions,
+        };
+
+        try {
+            await updateEquipment(equipment._id, updatedData);
+
+            toast.success("Equipment updated successfully!");
+
+            setOpen(false);
+
+            // Updated data দেখানোর জন্য page refresh
+            window.location.reload();
+
+        } catch (error) {
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : "Something went wrong"
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <Dialog open={open} onOpenChange={(value) => {
@@ -291,10 +328,18 @@ export default function EditEquipmentDialog({
                     </Button>
 
                     <Button
-                        onClick={() => setOpen(false)}
+                        onClick={handleUpdate}
+                        disabled={loading}
                         className="bg-purple-600 hover:bg-purple-700 text-white"
                     >
-                        Save Changes
+                        {loading ? (
+                            <>
+                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                Updating...
+                            </>
+                        ) : (
+                            "Save Changes"
+                        )}
                     </Button>
 
                 </DialogFooter>

@@ -43,8 +43,12 @@ import { UserType } from "@/app/userType";
 import RoleChangeDialog from "./RoleChangeDialog";
 import EditProfileDialog from "./Edit-profile";
 import { Check, X } from "lucide-react";
+import { CreateEquipment } from "./create-equipment";
+import { PendingEquipmentTable } from "./PendingEquipmentTable";
 
 export default async function AdminDashboard() {
+
+
     const owners = await getOwner();
     const users = await getUsers();
     const rentals: EquipmentDataType[] = await getEquipments();
@@ -124,6 +128,13 @@ export default async function AdminDashboard() {
                         >
                             <FiUser size={21} />
                             All Users
+                        </TabsTrigger>
+                        <TabsTrigger
+                            value="createPost"
+                            className="w-full justify-start gap-3 px-3 py-4 rounded-xl text-base font-semibold text-[#D4D4D8] bg-transparent border-0 shadow-none outline-none focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none data-[state=active]:bg-[#49316F] data-[state=active]:text-white data-[state=active]:border-0 data-[state=active]:shadow-none hover:bg-white/5"
+                        >
+                            <FiUser size={21} />
+                            Create Equipment
                         </TabsTrigger>
 
                         <TabsTrigger
@@ -232,7 +243,7 @@ export default async function AdminDashboard() {
                                                 <EditEquipmentDialog equipment={rental} />
 
                                                 {/* Delete Dialog */}
-                                                <DeleteEquipmentDialog />
+                                                <DeleteEquipmentDialog item={rental}/>
 
                                             </div>
 
@@ -258,120 +269,14 @@ export default async function AdminDashboard() {
                             value="postManagement"
                             className="mt-0 w-full outline-none focus-visible:ring-0"
                         >
-                            <Card className="bg-[#1B1628]/80 border-white/15 text-white rounded-[18px]">
-                                <CardHeader>
-                                    <CardTitle className="text-xl">Pending Equipment Posts</CardTitle>
-                                    <CardDescription className="text-[#A1A1AA]">
-                                        Review and manage equipment submitted by owners.
-                                    </CardDescription>
-                                </CardHeader>
-
-                                <CardContent>
-                                    <div className="overflow-x-auto">
-                                        <Table>
-                                            <TableHeader>
-                                                <TableRow className="border-white/15 hover:bg-transparent">
-                                                    <TableHead className="text-[#A1A1AA]">Equipment</TableHead>
-                                                    <TableHead className="text-[#A1A1AA]">Owner</TableHead>
-                                                    <TableHead className="text-[#A1A1AA]">Category</TableHead>
-                                                    <TableHead className="text-[#A1A1AA]">Price</TableHead>
-                                                    <TableHead className="text-[#A1A1AA] text-right">
-                                                        Actions
-                                                    </TableHead>
-                                                </TableRow>
-                                            </TableHeader>
-
-                                            <TableBody>
-                                                {pendingEquipments.map((item: EquipmentDataType) => (
-                                                    <TableRow
-                                                        key={item._id}
-                                                        className="border-white/10 hover:bg-white/5"
-                                                    >
-                                                        {/* Equipment */}
-                                                        <TableCell>
-                                                            <div className="flex items-center gap-3 min-w-[220px]">
-                                                                <Image
-                                                                    src={item.image}
-                                                                    alt={item.name}
-                                                                    width={48}
-                                                                    height={48}
-                                                                    className="w-12 h-12 rounded-lg object-cover border border-white/10"
-                                                                />
-                                                                <div>
-                                                                    <p className="text-white font-medium">
-                                                                        {item.name}
-                                                                    </p>
-                                                                    <p className="text-xs text-[#A1A1AA]">
-                                                                        {item.location}
-                                                                    </p>
-                                                                </div>
-                                                            </div>
-                                                        </TableCell>
-
-                                                        {/* Owner */}
-                                                        <TableCell>
-                                                            <div className="min-w-[170px]">
-                                                                <p className="text-white font-medium">
-                                                                    {item.owner.name}
-                                                                </p>
-                                                                <p className="text-xs text-[#A1A1AA]">
-                                                                    {item.owner.email}
-                                                                </p>
-                                                            </div>
-                                                        </TableCell>
-
-                                                        {/* Category */}
-                                                        <TableCell>
-                                                            <span className="text-sm text-[#C4B5FD]">
-                                                                {item.category}
-                                                            </span>
-                                                        </TableCell>
-
-                                                        {/* Price */}
-                                                        <TableCell>
-                                                            <p className="text-white font-semibold">
-                                                                ৳{item.rentalPrice.toLocaleString()}
-                                                            </p>
-                                                            <p className="text-xs text-[#A1A1AA]">
-                                                                / {item.rentalType}
-                                                            </p>
-                                                        </TableCell>
-
-                                                        {/* Actions */}
-                                                        <TableCell>
-                                                            <div className="flex justify-end gap-2 min-w-[180px]">
-                                                                <Button
-                                                                    size="sm"
-                                                                    className="bg-emerald-600 hover:bg-emerald-700 text-white"
-                                                                >
-                                                                    <Check className="w-4 h-4 mr-1" />
-                                                                    Approve
-                                                                </Button>
-
-                                                                <Button
-                                                                    size="sm"
-                                                                    variant="destructive"
-                                                                >
-                                                                    <X className="w-4 h-4 mr-1" />
-                                                                    Reject
-                                                                </Button>
-                                                            </div>
-                                                        </TableCell>
-                                                    </TableRow>
-                                                ))}
-                                            </TableBody>
-                                        </Table>
-
-                                        {pendingEquipments.length === 0 && (
-                                            <div className="py-12 text-center text-[#A1A1AA]">
-                                                No pending equipment found.
-                                            </div>
-                                        )}
-                                    </div>
-                                </CardContent>
-                            </Card>
+                            <PendingEquipmentTable equipments={pendingEquipments} />
                         </TabsContent>
+                        {/* My Rentals postEquipment */}
+                        <TabsContent
+                            value="createPost">
+                            <CreateEquipment />
 
+                        </TabsContent>
                         {/* All Owners */}
                         <TabsContent
                             value="allOwners"

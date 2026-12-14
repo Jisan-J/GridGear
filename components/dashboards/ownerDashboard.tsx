@@ -36,6 +36,11 @@ import {
 import { getEquipments, getOwnerEquipments } from "@/lib/api/equipments";
 import { LogoutButton } from "@/components/dashboards/logout-button";
 import { EquipmentDataType } from "@/lib/eqtype";
+import Image from "next/image";
+import { Badge } from "../ui/badge";
+import EditEquipmentDialog from "./EditEquipmentDialog";
+import DeleteEquipmentDialog from "./DeleteEquipmentDialog";
+import { CreateEquipment } from "./create-equipment";
 
 
 
@@ -178,102 +183,114 @@ export default async function OwnerDashboard() {
                     <div className="min-w-0 w-full">
 
                         {/* My Rentals Content */}
-                        <TabsContent
-                            value="rentals"
-                            className="mt-0 w-full outline-none focus-visible:ring-0"
-                        >
-
-                            <div className="rounded-[18px] border border-white/15 bg-[#1B1628]/80 overflow-hidden">
-
-                                <div className="overflow-x-auto">
-
-                                    <Table className="w-full">
-
-                                        <TableHeader>
-                                            <TableRow className="border-b border-white/15 hover:bg-transparent">
-
-                                                <TableHead className="text-[#E4E4E7] text-base h-[53px]">
-                                                    Equipment
-                                                </TableHead>
-
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Start date
-                                                </TableHead>
-
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    End date
-                                                </TableHead>
-
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Booking date
-                                                </TableHead>
-
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Total
-                                                </TableHead>
-
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Payment
-                                                </TableHead>
-
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Status
-                                                </TableHead>
-
-                                            </TableRow>
-                                        </TableHeader>
-
-                                        <TableBody>
-
-                                            {rentals.map((rental: EquipmentDataType, idx) => (
-                                                <TableRow
-                                                    key={idx}
-                                                    className="border-b-0 hover:bg-white/[0.03] [&>*]:text-[14px]"
-                                                >
-
-                                                    <TableCell className="font-semibold text-[#F4F4F5] py-5">
-                                                        {rental.name}
-                                                    </TableCell>
-
-                                                    <TableCell className="text-[#E4E4E7] whitespace-nowrap">
-                                                        {rental.location}
-                                                    </TableCell>
-
-                                                    <TableCell className="text-[#E4E4E7] whitespace-nowrap">
-                                                        {rental.category}
-                                                    </TableCell>
-
-                                                    <TableCell className="text-[#E4E4E7] whitespace-nowrap">
-                                                        {rental.availableQuantity}
-                                                    </TableCell>
-
-                                                    <TableCell className="font-medium text-white">
-                                                        {rental.rentalType}
-                                                    </TableCell>
-
-                                                    <TableCell>
-                                                        <StatusBadge color="bg-emerald-300" dot="text-emerald-200 bg-emerald-500/10 border border-emerald-400/20" label={String(rental.rentalPrice)} />
-                                                    </TableCell>
-                                                    <TableCell >
-                                                        <StatusBadge color={rental.status == 'pending' ? `bg-red-400` : "bg-emerald-300"} dot={rental.status == 'pending' ? `text-red-200 bg-red-500/10 border border-red-400/20` : "text-emerald-200 bg-emerald-500/10 border border-emerald-400/20"} label={rental.status} />
-                                                    </TableCell>
-
-
-
-                                                </TableRow>
-                                            ))}
-
-                                        </TableBody>
-
-                                    </Table>
-
-                                </div>
-                            </div>
-
-                        </TabsContent>
+                         <TabsContent
+                                                  value="rentals"
+                                                  className="mt-0 w-full outline-none focus-visible:ring-0"
+                                              >
+                                                  <div className="flex flex-col gap-4">
+                      
+                                                      {rentals.length > 0 ? (
+                                                          rentals.map((rental: EquipmentDataType) => (
+                      
+                                                              <div
+                                                                  key={rental._id}
+                                                                  className="group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 rounded-2xl border border-white/10 bg-[#1B1628]/80 p-4 hover:border-purple-400/40 hover:bg-[#272044]/70 transition-all duration-300"
+                                                              >
+                      
+                                                                  {/* Equipment Image */}
+                                                                  <div className="relative w-full h-44 sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl">
+                                                                      <Image
+                                                                          src={rental.image}
+                                                                          alt={rental.name}
+                                                                          fill
+                                                                          sizes="80px"
+                                                                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                                                      />
+                                                                  </div>
+                      
+                                                                  {/* Equipment Details */}
+                                                                  <div className="flex-1 min-w-0 space-y-2">
+                      
+                                                                      {/* Name and Category */}
+                                                                      <div className="flex flex-wrap items-center gap-2">
+                      
+                                                                          <h3 className="text-base font-bold text-white">
+                                                                              {rental.name}
+                                                                          </h3>
+                      
+                                                                          <Badge className="bg-emerald-500/10 text-emerald-300 border border-emerald-400/20">
+                                                                              Approved
+                                                                          </Badge>
+                      
+                                                                          <Badge className="bg-purple-500/10 text-purple-200 border border-purple-400/20">
+                                                                              {rental.category}
+                                                                          </Badge>
+                      
+                                                                      </div>
+                      
+                                                                      {/* Location */}
+                                                                      <p className="text-sm text-[#A1A1AA] truncate">
+                                                                          Location: {rental.location}
+                                                                      </p>
+                      
+                                                                      {/* Price and Stock */}
+                                                                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                      
+                                                                          <p className="font-semibold text-cyan-400">
+                                                                              ৳{rental.rentalPrice}
+                                                                              <span className="text-xs text-[#A1A1AA] font-normal">
+                                                                                  {" "}/ {rental.rentalType.toLowerCase()}
+                                                                              </span>
+                                                                          </p>
+                      
+                                                                          <span className="hidden sm:block text-white/30">•</span>
+                      
+                                                                          <p className="text-emerald-300 font-medium">
+                                                                              Available Stock: {rental.availableQuantity} units
+                                                                          </p>
+                      
+                                                                      </div>
+                      
+                                                                      {/* Owner */}
+                                                                      <p className="text-xs text-[#A1A1AA]">
+                                                                          Owner: {rental.owner.name}
+                                                                      </p>
+                      
+                                                                  </div>
+                      
+                                                                  {/* View Details */}
+                      
+                                                                  {/* Action Buttons */}
+                                                                  <div className="flex flex-row sm:flex-col lg:flex-row gap-2 sm:justify-center shrink-0">
+                      
+                                                                      {/* Edit Button */}
+                                                                      <EditEquipmentDialog equipment={rental} />
+                      
+                                                                      {/* Delete Dialog */}
+                                                                      <DeleteEquipmentDialog item={rental}/>
+                      
+                                                                  </div>
+                      
+                      
+                                                              </div>
+                      
+                                                          ))
+                                                      ) : (
+                      
+                                                          <div className="text-center py-16 rounded-2xl border border-white/10 bg-[#1B1628]/80">
+                                                              <p className="text-[#A1A1AA]">
+                                                                  No equipment found.
+                                                              </p>
+                                                          </div>
+                      
+                                                      )}
+                      
+                                                  </div>
+                                              </TabsContent>
                         {/* My Rentals postEquipment */}
                         <TabsContent
                             value="postEquipment">
+                                <CreateEquipment/>
 
                         </TabsContent>
 

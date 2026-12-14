@@ -14,9 +14,28 @@ import {
 } from "@/components/ui/alert-dialog";
 
 import { Button } from "@/components/ui/button";
+import { Delete } from "@/lib/action/curd-action";
+import { EquipmentDataType } from "@/lib/eqtype";
 import { Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
-export default function DeleteEquipmentDialog() {
+export default function DeleteEquipmentDialog({item}:{item:EquipmentDataType}) {
+      const router = useRouter();
+    
+  const handleReject = async () => {
+
+    try {
+      await Delete(item._id);
+
+      toast.success("Equipment Delete successfully!");
+      router.refresh();
+    } catch (error) {
+      toast.error("Failed to Delete equipment");
+    } finally {
+    }
+  };
+
     return (
         <AlertDialog>
             <AlertDialogTrigger asChild>
@@ -49,7 +68,7 @@ export default function DeleteEquipmentDialog() {
                     </AlertDialogCancel>
 
                     <AlertDialogAction
-                        className="bg-red-600 text-white hover:bg-red-700"
+                        className="bg-red-600 text-white hover:bg-red-700" onClick={()=>handleReject()}
                     >
                         Delete
                     </AlertDialogAction>
