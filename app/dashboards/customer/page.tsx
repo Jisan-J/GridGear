@@ -1,3 +1,9 @@
-import { CustomerFrame } from '@/components/dashboards/frame'
-import { CustomerRentals } from '@/components/dashboards/tables'
-export default function Page() { return <CustomerFrame active="My Rentals"><CustomerRentals/></CustomerFrame> }
+import CustomerDashboard from '@/components/dashboards/customerDashboard';
+
+const Customer = () => {
+    return (
+        <CustomerDashboard /> 
+    );
+};
+
+export default Customer;

@@ -1,3 +1,9 @@
-import { EquipmentFields } from '@/components/dashboards/equipment-form'
-import { OwnerFrame } from '@/components/dashboards/frame'
-export default function Page() { return <OwnerFrame active="Add Equipment"><EquipmentFields/></OwnerFrame> }
+import CreateEquipmentForm from "@/components/dashboards/CreateEquipmentForm";
+
+export default function CreateEquipmentPage() {
+  return (
+    <main className="min-h-screen bg-[#09090B] text-white px-5 py-10">
+      <CreateEquipmentForm />
+    </main>
+  );
+}
