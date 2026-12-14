@@ -9,6 +9,33 @@ export const getEquipments = async () => {
     const res = await fetch(`${BASE_URL}/equipments`);
     return res.json();
 }
+
+export const getSingleEquipment = async (id: string) => {
+    const res = await fetch(
+        `${BASE_URL}/equipments/${id}`,
+        { cache: "no-store" }
+    );
+
+    if (!res.ok) {
+        throw new Error("Failed to fetch equipment");
+    }
+
+    return res.json();
+};
+/* 
+export const getSingleEquipment = async (id: string) => {
+    const res = await fetch(
+        `${BASE_URL}/equipments/${id}`
+    );
+
+    return res.json();
+}; */
+
+
+export const getHomePageEquipment = async () => {
+    const res = await fetch(`${BASE_URL}/home-equipments`);
+    return res.json();
+}
 export const getOwner = async () => {
     const res = await fetch(`${BASE_URL}/owner`);
     return res.json();

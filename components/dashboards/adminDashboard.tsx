@@ -3,19 +3,15 @@ import {
     FiUser,
     FiActivity,
 } from "react-icons/fi";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
+import DeleteEquipmentDialog from "./DeleteEquipmentDialog";
+import { Pencil } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 
+import EditEquipmentDialog from "./EditEquipmentDialog";
 import {
     Tabs,
     TabsContent,
@@ -228,16 +224,18 @@ export default async function AdminDashboard() {
                                             </div>
 
                                             {/* View Details */}
-                                            <div className="flex sm:justify-end shrink-0">
 
-                                                <Button
-                                                    variant="ghost"
-                                                    className="text-purple-200 hover:text-white hover:bg-purple-500/20"
-                                                >
-                                                    View Details
-                                                </Button>
+                                            {/* Action Buttons */}
+                                            <div className="flex flex-row sm:flex-col lg:flex-row gap-2 sm:justify-center shrink-0">
+
+                                                {/* Edit Button */}
+                                                <EditEquipmentDialog equipment={rental} />
+
+                                                {/* Delete Dialog */}
+                                                <DeleteEquipmentDialog />
 
                                             </div>
+
 
                                         </div>
 
@@ -284,7 +282,7 @@ export default async function AdminDashboard() {
                                             </TableHeader>
 
                                             <TableBody>
-                                                {pendingEquipments.map((item:EquipmentDataType) => (
+                                                {pendingEquipments.map((item: EquipmentDataType) => (
                                                     <TableRow
                                                         key={item._id}
                                                         className="border-white/10 hover:bg-white/5"

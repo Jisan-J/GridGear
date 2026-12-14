@@ -8,6 +8,9 @@ import { Heading } from '@/components/heading'
 /* import { GearCards } from '@/components/gear-cards'
  */import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { getHomePageEquipment } from '@/lib/api/equipments'
+import { EquipmentDataType } from '@/lib/eqtype'
+import EquipmentCard from './equipment-card'
 
 const benefits: [IconType, string, string][] = [[FiTag, 'Fair, upfront pricing', 'Compare rates and see what you’ll pay before you book.'], [FiShield, 'Verified equipment owners', 'Rent from owners whose listings have been reviewed.'], [FiClock, 'Flexible rental periods', 'Book by the day, week, or month to suit your project.'], [FiCreditCard, 'Secure checkout', 'A clear checkout with a full summary of your rental.']]
 const reviews = [
@@ -17,7 +20,8 @@ const reviews = [
   ['Elliot M.', 'Small business owner', 'I only needed a generator for two days. Renting one nearby saved money and storage space.'],
 ]
 
-export function Home() {
+export async function Home() {
+    const rentals: EquipmentDataType[] = await getHomePageEquipment();
   return <main className="shell main home">
     <section className="hero" aria-labelledby="hero-title">
 
@@ -56,9 +60,49 @@ export function Home() {
     </section>
 
 
-    <section className="home-section">
-      <Heading label="READY TO RENT" title="Featured equipment" copy="Explore top picks from our equipment marketplace." action={<Action href="/equipment/">View all equipment <FiArrowRight size={17} className="shrink-0" aria-hidden="true" /></Action>} />
-    </section>
+   <section className="home-section">
+
+            <Heading
+                label="READY TO RENT"
+                title="Featured equipment"
+                copy="Explore top picks from our equipment marketplace."
+                action={
+                    <Action href="/equipment/">
+                        View all equipment
+                        <FiArrowRight
+                            size={17}
+                            className="shrink-0"
+                            aria-hidden="true"
+                        />
+                    </Action>
+                }
+            />
+
+            {/* Featured Equipment Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 mt-8">
+
+                {rentals.length > 0 ? (
+
+                    rentals.map((equipment: EquipmentDataType) => (
+                        <EquipmentCard
+                            key={equipment._id}
+                            equipment={equipment}
+                        />
+                    ))
+
+                ) : (
+
+                    <div className="col-span-full text-center py-16 rounded-2xl border border-white/10 bg-[#1B1628]/80">
+                        <p className="text-[#A1A1AA]">
+                            No featured equipment available right now.
+                        </p>
+                    </div>
+
+                )}
+
+            </div>
+
+        </section>
 
 
     <section className="home-section">
