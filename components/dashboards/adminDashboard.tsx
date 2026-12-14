@@ -26,6 +26,9 @@ import {
 import {
     Card,
     CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
 } from "@/components/ui/card";
 
 import {
@@ -37,15 +40,19 @@ import {
     TableRow,
 } from "@/components/ui/table";
 
-import { getEquipments, getOwner } from "@/lib/api/equipments";
+import { getEquipments, getOwner, getPendingEquipments, getUsers } from "@/lib/api/equipments";
 import { LogoutButton } from "@/components/dashboards/logout-button";
 import { EquipmentDataType } from "@/lib/eqtype";
 import { UserType } from "@/app/userType";
 import RoleChangeDialog from "./RoleChangeDialog";
+import EditProfileDialog from "./Edit-profile";
+import { Check, X } from "lucide-react";
 
 export default async function AdminDashboard() {
     const owners = await getOwner();
+    const users = await getUsers();
     const rentals: EquipmentDataType[] = await getEquipments();
+    const pendingEquipments: EquipmentDataType[] = await getPendingEquipments();
 
     const session = await auth.api.getSession({
         headers: await headers(),
@@ -98,7 +105,7 @@ export default async function AdminDashboard() {
                 >
 
                     {/* Sidebar Navigation */}
-                    <TabsList className="h-fit w-full lg:sticky lg:top-5 lg:self-start flex flex-col items-stretch justify-start gap-2 p-3 rounded-[20px] border border-white/15 bg-[#1B1628]/85">
+                    <TabsList className="h-fit w-full lg:sticky lg:top-[92px] lg:self-start flex flex-col items-stretch justify-start gap-2 p-3 rounded-[20px] border border-white/15 bg-[#1B1628]/85">
 
                         <TabsTrigger
                             value="rentals"
@@ -114,6 +121,13 @@ export default async function AdminDashboard() {
                         >
                             <FiUser size={21} />
                             All Owners
+                        </TabsTrigger>
+                        <TabsTrigger
+                            value="allUsers"
+                            className="w-full justify-start gap-3 px-3 py-4 rounded-xl text-base font-semibold text-[#D4D4D8] bg-transparent border-0 shadow-none outline-none focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none data-[state=active]:bg-[#49316F] data-[state=active]:text-white data-[state=active]:border-0 data-[state=active]:shadow-none hover:bg-white/5"
+                        >
+                            <FiUser size={21} />
+                            All Users
                         </TabsTrigger>
 
                         <TabsTrigger
@@ -135,7 +149,7 @@ export default async function AdminDashboard() {
                     </TabsList>
 
                     {/* Right Side Content */}
-                    <div className="min-w-0 w-full">
+                    <div className="min-w-0 w-full relative">
 
                         {/* All Equipment */}
                         <TabsContent
@@ -246,15 +260,118 @@ export default async function AdminDashboard() {
                             value="postManagement"
                             className="mt-0 w-full outline-none focus-visible:ring-0"
                         >
-
                             <Card className="bg-[#1B1628]/80 border-white/15 text-white rounded-[18px]">
+                                <CardHeader>
+                                    <CardTitle className="text-xl">Pending Equipment Posts</CardTitle>
+                                    <CardDescription className="text-[#A1A1AA]">
+                                        Review and manage equipment submitted by owners.
+                                    </CardDescription>
+                                </CardHeader>
 
-                                <CardContent className="p-8 text-[#A1A1AA]">
-                                    Your saved equipment will appear here.
+                                <CardContent>
+                                    <div className="overflow-x-auto">
+                                        <Table>
+                                            <TableHeader>
+                                                <TableRow className="border-white/15 hover:bg-transparent">
+                                                    <TableHead className="text-[#A1A1AA]">Equipment</TableHead>
+                                                    <TableHead className="text-[#A1A1AA]">Owner</TableHead>
+                                                    <TableHead className="text-[#A1A1AA]">Category</TableHead>
+                                                    <TableHead className="text-[#A1A1AA]">Price</TableHead>
+                                                    <TableHead className="text-[#A1A1AA] text-right">
+                                                        Actions
+                                                    </TableHead>
+                                                </TableRow>
+                                            </TableHeader>
+
+                                            <TableBody>
+                                                {pendingEquipments.map((item:EquipmentDataType) => (
+                                                    <TableRow
+                                                        key={item._id}
+                                                        className="border-white/10 hover:bg-white/5"
+                                                    >
+                                                        {/* Equipment */}
+                                                        <TableCell>
+                                                            <div className="flex items-center gap-3 min-w-[220px]">
+                                                                <Image
+                                                                    src={item.image}
+                                                                    alt={item.name}
+                                                                    width={48}
+                                                                    height={48}
+                                                                    className="w-12 h-12 rounded-lg object-cover border border-white/10"
+                                                                />
+                                                                <div>
+                                                                    <p className="text-white font-medium">
+                                                                        {item.name}
+                                                                    </p>
+                                                                    <p className="text-xs text-[#A1A1AA]">
+                                                                        {item.location}
+                                                                    </p>
+                                                                </div>
+                                                            </div>
+                                                        </TableCell>
+
+                                                        {/* Owner */}
+                                                        <TableCell>
+                                                            <div className="min-w-[170px]">
+                                                                <p className="text-white font-medium">
+                                                                    {item.owner.name}
+                                                                </p>
+                                                                <p className="text-xs text-[#A1A1AA]">
+                                                                    {item.owner.email}
+                                                                </p>
+                                                            </div>
+                                                        </TableCell>
+
+                                                        {/* Category */}
+                                                        <TableCell>
+                                                            <span className="text-sm text-[#C4B5FD]">
+                                                                {item.category}
+                                                            </span>
+                                                        </TableCell>
+
+                                                        {/* Price */}
+                                                        <TableCell>
+                                                            <p className="text-white font-semibold">
+                                                                ৳{item.rentalPrice.toLocaleString()}
+                                                            </p>
+                                                            <p className="text-xs text-[#A1A1AA]">
+                                                                / {item.rentalType}
+                                                            </p>
+                                                        </TableCell>
+
+                                                        {/* Actions */}
+                                                        <TableCell>
+                                                            <div className="flex justify-end gap-2 min-w-[180px]">
+                                                                <Button
+                                                                    size="sm"
+                                                                    className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                                                                >
+                                                                    <Check className="w-4 h-4 mr-1" />
+                                                                    Approve
+                                                                </Button>
+
+                                                                <Button
+                                                                    size="sm"
+                                                                    variant="destructive"
+                                                                >
+                                                                    <X className="w-4 h-4 mr-1" />
+                                                                    Reject
+                                                                </Button>
+                                                            </div>
+                                                        </TableCell>
+                                                    </TableRow>
+                                                ))}
+                                            </TableBody>
+                                        </Table>
+
+                                        {pendingEquipments.length === 0 && (
+                                            <div className="py-12 text-center text-[#A1A1AA]">
+                                                No pending equipment found.
+                                            </div>
+                                        )}
+                                    </div>
                                 </CardContent>
-
                             </Card>
-
                         </TabsContent>
 
                         {/* All Owners */}
@@ -321,6 +438,70 @@ export default async function AdminDashboard() {
                                 </div>
                             </div>
                         </TabsContent>
+                        {/* All Users */}
+                        <TabsContent
+                            value="allUsers"
+                            className="mt-0 w-full outline-none focus-visible:ring-0"
+                        >
+                            <div className="rounded-[18px] border border-white/15 bg-[#1B1628]/80 overflow-hidden">
+                                <div className="overflow-x-auto">
+                                    <Table className="w-full">
+
+                                        <TableHeader>
+                                            <TableRow className="border-b border-white/15 hover:bg-transparent">
+                                                <TableHead className="text-[#E4E4E7]">Image</TableHead>
+                                                <TableHead className="text-[#E4E4E7]">Name</TableHead>
+                                                <TableHead className="text-[#E4E4E7]">Email</TableHead>
+                                                <TableHead className="text-[#E4E4E7]">Role</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+
+                                        <TableBody>
+                                            {users.length > 0 ? (
+                                                users.map((user: UserType) => (
+                                                    <TableRow key={user._id}>
+
+                                                        <TableCell>
+                                                            <Image
+                                                                src={user?.image || "https://cdn.pixabay.com/photo/2023/05/02/10/35/avatar-7964945_1280.png"}
+                                                                alt={user.name}
+                                                                width={40}
+                                                                height={40}
+                                                                className="w-10 h-10 rounded-full object-cover"
+                                                            />
+                                                        </TableCell>
+
+                                                        <TableCell className="font-semibold text-[#F4F4F5]">
+                                                            {user.name}
+                                                        </TableCell>
+
+                                                        <TableCell className="text-[#E4E4E7]">
+                                                            {user.email}
+                                                        </TableCell>
+
+                                                        {/* Role Dropdown */}
+                                                        <TableCell>
+                                                            <RoleChangeDialog role={user.role} />
+                                                        </TableCell>
+
+                                                    </TableRow>
+                                                ))
+                                            ) : (
+                                                <TableRow>
+                                                    <TableCell
+                                                        colSpan={4}
+                                                        className="text-center py-10 text-[#A1A1AA]"
+                                                    >
+                                                        No users found.
+                                                    </TableCell>
+                                                </TableRow>
+                                            )}
+                                        </TableBody>
+
+                                    </Table>
+                                </div>
+                            </div>
+                        </TabsContent>
 
                         {/* Profile */}
                         <TabsContent
@@ -331,7 +512,17 @@ export default async function AdminDashboard() {
                             <Card className="bg-[#1B1628]/80 border-white/15 text-white rounded-[18px]">
 
                                 <CardContent className="p-8 space-y-5">
+                                    <div>
+                                        <Image
+                                            className="rounded-6xl"
+                                            src={`${user?.image}`}
+                                            width={60}
+                                            height={60}
+                                            alt="profile"
+                                        >
 
+                                        </Image>
+                                    </div>
                                     <div>
                                         <p className="text-sm text-[#A1A1AA] mb-1">
                                             Full name
@@ -363,6 +554,10 @@ export default async function AdminDashboard() {
                                     </div>
 
                                 </CardContent>
+                                <div className="absolute top-4 right-4">
+                                    <EditProfileDialog user={{ name: user?.name, image: user?.image, email: user?.email }} />
+
+                                </div>
 
                             </Card>
 

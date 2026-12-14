@@ -33,7 +33,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
-import { getEquipments } from "@/lib/api/equipments";
+import { getEquipments, getOwnerEquipments } from "@/lib/api/equipments";
 import { LogoutButton } from "@/components/dashboards/logout-button";
 import { EquipmentDataType } from "@/lib/eqtype";
 
@@ -55,7 +55,7 @@ import { EquipmentDataType } from "@/lib/eqtype";
 
 export default async function OwnerDashboard() {
 
-    const rentals: EquipmentDataType[] = await getEquipments();
+    const rentals: EquipmentDataType[] = await getOwnerEquipments();
     const session = await auth.api.getSession({ headers: await headers() });
     const user = session?.user;
 
@@ -97,30 +97,6 @@ export default async function OwnerDashboard() {
                 </header>
 
 
-                {/* Statistics */}
-                {/*  <section className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-
-          <StatCard
-            icon={<FiBox />}
-            value="1"
-            label="My rentals"
-          />
-
-          <StatCard
-            icon={<FiClock />}
-            value="0"
-            label="Confirmed"
-          />
-
-          <StatCard
-            icon={<FiHeart />}
-            value="1"
-            label="Saved equipment"
-          />
-         
-
-        </section> */}
-
 
                 {/* Dashboard Tabs */}
                 <Tabs
@@ -130,7 +106,7 @@ export default async function OwnerDashboard() {
                 >
 
                     {/* Sidebar Navigation */}
-                    <TabsList className="h-fit w-full lg:sticky lg:top-5 lg:self-start flex flex-col items-stretch justify-start gap-2 p-3 rounded-[20px] border border-white/15 bg-[#1B1628]/85">
+                    <TabsList className="h-fit w-full lg:sticky lg:top-[92px] lg:self-start flex flex-col items-stretch justify-start gap-2 p-3 rounded-[20px] border border-white/15 bg-[#1B1628]/85">
 
                         <TabsTrigger
                             value="rentals"
@@ -145,7 +121,7 @@ export default async function OwnerDashboard() {
               hover:bg-white/5"
                         >
                             <FiClock size={21} />
-                            All Equipment
+                            My Equipments
                         </TabsTrigger>
 
                         <TabsTrigger
@@ -203,93 +179,98 @@ export default async function OwnerDashboard() {
 
                         {/* My Rentals Content */}
                         <TabsContent
-                            value="rentals"
-                            className="mt-0 w-full outline-none focus-visible:ring-0"
-                        >
-
-                            <div className="rounded-[18px] border border-white/15 bg-[#1B1628]/80 overflow-hidden">
-
-                                <div className="overflow-x-auto">
-
-                                    <Table className="w-full">
-
-                                        <TableHeader>
-                                            <TableRow className="border-b border-white/15 hover:bg-transparent">
-
-                                                <TableHead className="text-[#E4E4E7] text-base h-[53px]">
-                                                    Equipment
-                                                </TableHead>
-
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Location
-                                                </TableHead>
-
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Cetegory
-                                                </TableHead>
-
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Contity
-                                                </TableHead>
-
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Type
-                                                </TableHead>
-
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Payment
-                                                </TableHead>
-
-
-
-                                            </TableRow>
-                                        </TableHeader>
-
-                                        <TableBody>
-
-                                            {rentals.map((rental: EquipmentDataType, idx) => (
-                                                <TableRow
-                                                    key={idx}
-                                                    className="border-b-0 hover:bg-white/[0.03] [&>*]:text-[12px]"
-                                                >
-
-                                                    <TableCell className="font-semibold text-[#F4F4F5] py-5">
-                                                        {rental.name}
-                                                    </TableCell>
-
-                                                    <TableCell className="text-[#E4E4E7] whitespace-nowrap">
-                                                        {rental.location}
-                                                    </TableCell>
-
-                                                    <TableCell className="text-[#E4E4E7] whitespace-nowrap">
-                                                        {rental.category}
-                                                    </TableCell>
-
-                                                    <TableCell className="text-[#E4E4E7] whitespace-nowrap">
-                                                        {rental.availableQuantity}
-                                                    </TableCell>
-
-                                                    <TableCell className="font-medium text-white">
-                                                        {rental.rentalType}
-                                                    </TableCell>
-
-                                                    <TableCell>
-                                                        <StatusBadge label={String(rental.rentalPrice)} />
-                                                    </TableCell>
-
-
-
-                                                </TableRow>
-                                            ))}
-
-                                        </TableBody>
-
-                                    </Table>
-
-                                </div>
-                            </div>
-
-                        </TabsContent>
+                                                   value="rentals"
+                                                   className="mt-0 w-full outline-none focus-visible:ring-0"
+                                               >
+                       
+                                                   <div className="rounded-[18px] border border-white/15 bg-[#1B1628]/80 overflow-hidden">
+                       
+                                                       <div className="overflow-x-auto">
+                       
+                                                           <Table className="w-full">
+                       
+                                                               <TableHeader>
+                                                                   <TableRow className="border-b border-white/15 hover:bg-transparent">
+                       
+                                                                       <TableHead className="text-[#E4E4E7] text-base h-[53px]">
+                                                                           Equipment
+                                                                       </TableHead>
+                       
+                                                                       <TableHead className="text-[#E4E4E7] text-base">
+                                                                           Start date
+                                                                       </TableHead>
+                       
+                                                                       <TableHead className="text-[#E4E4E7] text-base">
+                                                                           End date
+                                                                       </TableHead>
+                       
+                                                                       <TableHead className="text-[#E4E4E7] text-base">
+                                                                           Booking date
+                                                                       </TableHead>
+                       
+                                                                       <TableHead className="text-[#E4E4E7] text-base">
+                                                                           Total
+                                                                       </TableHead>
+                       
+                                                                       <TableHead className="text-[#E4E4E7] text-base">
+                                                                           Payment
+                                                                       </TableHead>
+                       
+                                                                       <TableHead className="text-[#E4E4E7] text-base">
+                                                                           Status
+                                                                       </TableHead>
+                       
+                                                                   </TableRow>
+                                                               </TableHeader>
+                       
+                                                               <TableBody>
+                       
+                                                                   {rentals.map((rental: EquipmentDataType, idx) => (
+                                                                       <TableRow
+                                                                           key={idx}
+                                                                           className="border-b-0 hover:bg-white/[0.03] [&>*]:text-[14px]"
+                                                                       >
+                       
+                                                                           <TableCell className="font-semibold text-[#F4F4F5] py-5">
+                                                                               {rental.name}
+                                                                           </TableCell>
+                       
+                                                                           <TableCell className="text-[#E4E4E7] whitespace-nowrap">
+                                                                               {rental.location}
+                                                                           </TableCell>
+                       
+                                                                           <TableCell className="text-[#E4E4E7] whitespace-nowrap">
+                                                                               {rental.category}
+                                                                           </TableCell>
+                       
+                                                                           <TableCell className="text-[#E4E4E7] whitespace-nowrap">
+                                                                               {rental.availableQuantity}
+                                                                           </TableCell>
+                       
+                                                                           <TableCell className="font-medium text-white">
+                                                                               {rental.rentalType}
+                                                                           </TableCell>
+                       
+                                                                           <TableCell>
+                                                                               <StatusBadge color="bg-emerald-300" dot="text-emerald-200 bg-emerald-500/10 border border-emerald-400/20" label={String(rental.rentalPrice)} />
+                                                                           </TableCell>
+                                                                           <TableCell >
+                                                                               <StatusBadge color={rental.status=='pending'?`bg-red-400`:"bg-emerald-300"} dot={rental.status=='pending'?`text-red-200 bg-red-500/10 border border-red-400/20`:"text-emerald-200 bg-emerald-500/10 border border-emerald-400/20"} label={rental.status}/>
+                                                                           </TableCell>
+                       
+                       
+                       
+                                                                       </TableRow>
+                                                                   ))}
+                       
+                                                               </TableBody>
+                       
+                                                           </Table>
+                       
+                                                       </div>
+                                                   </div>
+                       
+                                               </TabsContent>
                         {/* My Rentals postEquipment */}
                         <TabsContent
                             value="postEquipment">
@@ -404,14 +385,13 @@ function StatCard({
 
 
 // Payment and Booking Status
-function StatusBadge({ label }: { label: string }) {
+function StatusBadge({ label, dot, color}: { label: string, color:string, dot:string }) {
     return (
-        <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm text-emerald-200 bg-emerald-500/10 border border-emerald-400/20 whitespace-nowrap">
+        <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm ${dot} whitespace-nowrap`}>
 
-            <span className="w-2 h-2 rounded-full bg-emerald-300" />
+            <span className={`w-2 h-2 rounded-full ${color}  `} />
 
             {label}
-
         </span>
     );
 }

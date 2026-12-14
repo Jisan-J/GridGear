@@ -49,7 +49,7 @@ export default function RoleChangeDialog({ role }: Props) {
         value={role}
         onValueChange={handleRoleChange}
       >
-        <SelectTrigger className="w-[130px] border-white/15 bg-[#09090B] text-[#F4F4F5]">
+        <SelectTrigger className="w-[130px] border-white/15 bg-primary/20 text-[#F4F4F5]">
           <SelectValue placeholder="Select role" />
         </SelectTrigger>
 

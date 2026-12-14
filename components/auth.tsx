@@ -10,11 +10,14 @@ import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Label } from '@/components/ui/label'
+import { toast } from 'sonner'
 import { authClient } from '@/lib/auth-client'
 import { Button } from './ui/button'
-import { redirect } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 
 export function Login() {
+  const router = useRouter()
+
   const handleSignIn = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -26,10 +29,11 @@ export function Login() {
       email: user.email as string,
       password: user.password as string,
     });
-    console.log('Sign up response:', { data, error });
-
-    if (data) {
-      redirect('/');
+    if (!error && data) {
+      toast.success('Login successful')
+      router.push('/')
+    } else {
+      toast.error('Email or password is incorrect')
     }
   }
   return (
@@ -86,10 +90,15 @@ export function Register() {
       email: user.email as string,
       password: user.password as string,
       image: user.image as string,
+      phone: Number(user.phone),
       role,
     });
 
     console.log('Sign up response:', { data, error });
+
+    if (!error && data) {
+      toast.success('Account created')
+    }
   }
 
   return (
@@ -112,10 +121,23 @@ export function Register() {
             <Field label="Email">
               <Input type="email" name='email' placeholder="alex@example.com" required />
             </Field>
+            <Field label="Phone">
+              <Input type="number" name='phone' placeholder="+8801.....565" required />
+            </Field>
 
             <Field label="Password">
-              <Input type="password" name='password' placeholder="Choose a password" required />
-
+              <Input
+                type="password"
+                name='password'
+                placeholder="Choose a password"
+                minLength={6}
+                pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{6,}"
+                title="Use at least 6 characters, including uppercase and lowercase letters, a number, and a symbol."
+                required
+              />
+              <p className="text-sm text-muted-foreground">
+                Use at least 6 characters, including uppercase and lowercase letters, a number, and a symbol.
+              </p>
             </Field>
             <Field label="Image URL">
               <Input type="url" name='image' placeholder="profile image url (optional)" />

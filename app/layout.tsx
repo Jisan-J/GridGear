@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
 import { Navbar } from '@/components/navbar'
+import { Toaster } from '@/components/ui/sonner'
 
 import './globals.css'
 
@@ -11,5 +12,5 @@ export default function RootLayout({children}:{children:ReactNode}) {
     <Navbar />
     {children}
   
-  </div></body></html>
+  </div><Toaster /></body></html>
 }
