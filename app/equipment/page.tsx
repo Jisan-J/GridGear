@@ -1,20 +1,37 @@
 
 import { Catalog } from "@/components/catalog";
 import EquipmentCard from "@/components/equipment-card";
-
 import { getEquipments } from "@/lib/api/equipments";
 import { EquipmentDataType } from "@/lib/eqtype";
 
 import React from "react";
+type SearchParams = {
+    search?: string;
+    category?: string;
+    rentalType?: string;
+    price?: string;
+    availability?: string;
+    sort?: string;
+};
+const Allequipment = async ({
+    searchParams,
+}: {
+    searchParams: Promise<SearchParams>;
+}) => {
 
-const Allequipment = async () => {
+    const params = await searchParams;
+    console.log(params);
+    const urlsearch = new URLSearchParams(params as Record<string, string>);
+    const query = urlsearch.toString();
+    console.log(query);
+    
 
-    const rentals: EquipmentDataType[] = await getEquipments();
+    const rentals: EquipmentDataType[] = await getEquipments(query);
 
     return (
         <div className="min-h-screen bg-[#09090B]">
 
-            <Catalog />
+            <Catalog params={params}/>
 
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 

@@ -5,8 +5,12 @@ import { auth } from "../auth";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
-export const getEquipments = async () => {
-    const res = await fetch(`${BASE_URL}/equipments`);
+/* export const getEquipments = async () => {
+    const res = await fetch(`${BASE_URL}/equipments?`);
+    return res.json();
+}  */
+export const getEquipments = async (query='') => {
+    const res = await fetch(`${BASE_URL}/equipments?${query}`);
     return res.json();
 }
 
