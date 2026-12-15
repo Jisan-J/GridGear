@@ -1,4 +1,5 @@
 import { categories } from '@/data/market'
+import { Suspense } from 'react'
 import Image from 'next/image'
 import { FaStar } from 'react-icons/fa'
 import { FiArrowRight, FiChevronRight, FiClock, FiCreditCard, FiShield, FiTag } from 'react-icons/fi'
@@ -11,6 +12,7 @@ import { Card } from '@/components/ui/card'
 import { getHomePageEquipment } from '@/lib/api/equipments'
 import { EquipmentDataType } from '@/lib/eqtype'
 import EquipmentCard from './equipment-card'
+import { EquipmentCardGridSkeleton } from './equipment-skeletons'
 
 const benefits: [IconType, string, string][] = [[FiTag, 'Fair, upfront pricing', 'Compare rates and see what you’ll pay before you book.'], [FiShield, 'Verified equipment owners', 'Rent from owners whose listings have been reviewed.'], [FiClock, 'Flexible rental periods', 'Book by the day, week, or month to suit your project.'], [FiCreditCard, 'Secure checkout', 'A clear checkout with a full summary of your rental.']]
 const reviews = [
@@ -20,8 +22,59 @@ const reviews = [
   ['Elliot M.', 'Small business owner', 'I only needed a generator for two days. Renting one nearby saved money and storage space.'],
 ]
 
-export async function Home() {
-    const rentals: EquipmentDataType[] = await getHomePageEquipment();
+function FeaturedEquipmentHeading() {
+  return (
+    <Heading
+      label="READY TO RENT"
+      title="Featured equipment"
+      copy="Explore top picks from our equipment marketplace."
+      action={
+        <Action href="/equipment/">
+          View all equipment
+          <FiArrowRight size={17} className="shrink-0" aria-hidden="true" />
+        </Action>
+      }
+    />
+  )
+}
+
+async function FeaturedEquipmentSection() {
+  const rentals: EquipmentDataType[] = await getHomePageEquipment()
+
+  return (
+    <section className="home-section">
+      <FeaturedEquipmentHeading />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 mt-8">
+        {rentals.length > 0 ? (
+          rentals.map((equipment) => (
+            <EquipmentCard key={equipment._id} equipment={equipment} />
+          ))
+        ) : (
+          <div className="col-span-full text-center py-16 rounded-2xl border border-white/10 bg-[#1B1628]/80">
+            <p className="text-[#A1A1AA]">
+              No featured equipment available right now.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function FeaturedEquipmentSkeleton() {
+  return (
+    <section className="home-section" aria-busy="true">
+      <FeaturedEquipmentHeading />
+      <EquipmentCardGridSkeleton
+        count={3}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 mt-8"
+      />
+    </section>
+  )
+}
+
+export function Home() {
   return <main className="shell main home">
     <section className="hero" aria-labelledby="hero-title">
 
@@ -60,49 +113,9 @@ export async function Home() {
     </section>
 
 
-   <section className="home-section">
-
-            <Heading
-                label="READY TO RENT"
-                title="Featured equipment"
-                copy="Explore top picks from our equipment marketplace."
-                action={
-                    <Action href="/equipment/">
-                        View all equipment
-                        <FiArrowRight
-                            size={17}
-                            className="shrink-0"
-                            aria-hidden="true"
-                        />
-                    </Action>
-                }
-            />
-
-            {/* Featured Equipment Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 mt-8">
-
-                {rentals.length > 0 ? (
-
-                    rentals.map((equipment: EquipmentDataType) => (
-                        <EquipmentCard
-                            key={equipment._id}
-                            equipment={equipment}
-                        />
-                    ))
-
-                ) : (
-
-                    <div className="col-span-full text-center py-16 rounded-2xl border border-white/10 bg-[#1B1628]/80">
-                        <p className="text-[#A1A1AA]">
-                            No featured equipment available right now.
-                        </p>
-                    </div>
-
-                )}
-
-            </div>
-
-        </section>
+    <Suspense fallback={<FeaturedEquipmentSkeleton />}>
+      <FeaturedEquipmentSection />
+    </Suspense>
 
 
     <section className="home-section">

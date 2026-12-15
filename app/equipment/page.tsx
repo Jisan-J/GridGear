@@ -29,76 +29,50 @@ const Allequipment = async ({
     const rentals: EquipmentDataType[] = await getEquipments(query);
 
     return (
-        <div className="min-h-screen bg-[#09090B]">
+        <div className="equipment-page">
+            <main className="equipment-layout shell">
+                <Catalog params={params} />
 
-            <Catalog params={params}/>
+                <section className="equipment-results">
+                    <div className="section-heading equipment-results-heading">
+                        <div>
+                            <p className="eyebrow">
+                                <i />
+                                EXPLORE OUR COLLECTION
+                            </p>
 
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                            <h1 className="screen-title">All equipment</h1>
 
-                {/* Section Heading */}
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                            <p className="muted mt-2">
+                                Find the right equipment for your next project.
+                            </p>
+                        </div>
 
-                    <div className="space-y-2">
-
-                        <p className="text-sm font-semibold text-cyan-400 tracking-widest uppercase">
-                            Explore Our Collection
+                        <p className="muted equipment-count">
+                            <span>{rentals.length}</span> Equipment Found
                         </p>
-
-                        <h2 className="text-2xl sm:text-3xl font-bold text-white">
-                            All Equipment
-                        </h2>
-
-                        <p className="text-sm text-[#A1A1AA]">
-                            Find the right equipment for your next project.
-                        </p>
-
                     </div>
 
-                    <p className="text-sm text-[#A1A1AA]">
-                        <span className="text-white font-semibold">
-                            {rentals.length}
-                        </span>{" "}
-                        Equipment Found
-                    </p>
-
-                </div>
-
-
-                {/* Equipment Grid */}
-                {rentals.length > 0 ? (
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-
-                        {rentals.map((equipment: EquipmentDataType) => (
-
-                            <EquipmentCard
-                                key={equipment._id}
-                                equipment={equipment}
-                            />
-
-                        ))}
-
-                    </div>
-
-                ) : (
-
-                    <div className="rounded-2xl border border-white/10 bg-[#1B1628]/80 py-20 text-center">
-
-                        <h3 className="text-xl font-bold text-white mb-2">
-                            No Equipment Found
-                        </h3>
-
-                        <p className="text-sm text-[#A1A1AA]">
-                            There are currently no equipment available.
-                            Please check back later.
-                        </p>
-
-                    </div>
-
-                )}
-
-            </section>
-
+                    {rentals.length > 0 ? (
+                        <div className="equipment-card-grid">
+                            {rentals.map((equipment: EquipmentDataType) => (
+                                <EquipmentCard
+                                    key={equipment._id}
+                                    equipment={equipment}
+                                />
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="equipment-empty-state">
+                            <h2>No Equipment Found</h2>
+                            <p>
+                                There are currently no equipment available.
+                                Please check back later.
+                            </p>
+                        </div>
+                    )}
+                </section>
+            </main>
         </div>
     );
 };

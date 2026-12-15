@@ -31,7 +31,7 @@ const EquipmentDetails = ({
     const isAvailable = equipment.status === "approved";
 
     return (
-        <section className="min-h-screen bg-[#09090B] py-10">
+        <section className="equipment-detail-page min-h-screen py-10">
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -41,12 +41,12 @@ const EquipmentDetails = ({
                     <div className="lg:col-span-2 space-y-6">
 
                         {/* Main Equipment Card */}
-                        <Card className="overflow-hidden bg-[#1B1628]/80 border-white/10 rounded-2xl">
+                        <Card className="equipment-detail-main-card overflow-hidden rounded-2xl">
 
                             <CardContent className="p-4 sm:p-6 space-y-6">
 
                                 {/* Equipment Image */}
-                                <div className="relative w-full h-64 sm:h-80 lg:h-[380px] overflow-hidden rounded-xl bg-[#272044]">
+                                <div className="equipment-detail-image relative w-full h-64 sm:h-80 lg:h-[380px] overflow-hidden rounded-xl bg-[#272044]">
 
                                     <Image
                                         src={equipment.image}
@@ -129,7 +129,7 @@ const EquipmentDetails = ({
                                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
 
                                         {/* Category */}
-                                        <div className="rounded-xl bg-[#09090B]/70 border border-white/10 p-4 space-y-2">
+                                        <div className="equipment-detail-tile rounded-xl p-4 space-y-2">
                                             <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
                                                 Category
                                             </p>
@@ -141,7 +141,7 @@ const EquipmentDetails = ({
 
 
                                         {/* Available Stock */}
-                                        <div className="rounded-xl bg-[#09090B]/70 border border-white/10 p-4 space-y-2">
+                                        <div className="equipment-detail-tile rounded-xl p-4 space-y-2">
                                             <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
                                                 Available Stock
                                             </p>
@@ -153,7 +153,7 @@ const EquipmentDetails = ({
 
 
                                         {/* Rental Price */}
-                                        <div className="rounded-xl bg-[#09090B]/70 border border-white/10 p-4 space-y-2">
+                                        <div className="equipment-detail-tile rounded-xl p-4 space-y-2">
                                             <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
                                                 Rental Rate
                                             </p>
@@ -165,7 +165,7 @@ const EquipmentDetails = ({
 
 
                                         {/* Rental Type */}
-                                        <div className="rounded-xl bg-[#09090B]/70 border border-white/10 p-4 space-y-2">
+                                        <div className="equipment-detail-tile rounded-xl p-4 space-y-2">
                                             <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
                                                 Rental Type
                                             </p>
@@ -177,7 +177,7 @@ const EquipmentDetails = ({
 
 
                                         {/* Location */}
-                                        <div className="rounded-xl bg-[#09090B]/70 border border-white/10 p-4 space-y-2 sm:col-span-2 md:col-span-2">
+                                        <div className="equipment-detail-tile rounded-xl p-4 space-y-2 sm:col-span-2 md:col-span-2">
                                             <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
                                                 Location
                                             </p>
@@ -202,7 +202,7 @@ const EquipmentDetails = ({
                                         Owner Information
                                     </h2>
 
-                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-[#09090B]/70 border border-white/10 p-4">
+                                    <div className="equipment-detail-tile flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl p-4">
 
                                         <div className="flex items-center gap-3 min-w-0">
 
@@ -253,7 +253,7 @@ const EquipmentDetails = ({
                                         Terms & Conditions
                                     </h2>
 
-                                    <div className="rounded-xl bg-[#09090B]/70 border border-white/10 p-4">
+                                    <div className="equipment-detail-tile rounded-xl p-4">
 
                                         <p className="text-sm leading-6 text-[#A1A1AA]">
                                             {equipment.termsAndConditions}
@@ -273,7 +273,7 @@ const EquipmentDetails = ({
                     {/* RIGHT SIDE - RENTAL BOOKING */}
                     <div className="lg:col-span-1">
 
-                        <Card className="lg:sticky lg:top-24 bg-[#1B1628]/90 border-white/10 rounded-2xl overflow-hidden">
+                        <Card className="equipment-booking-card lg:sticky lg:top-24 rounded-2xl overflow-hidden">
 
                             <CardContent className="p-5 sm:p-6 space-y-5">
 
@@ -299,7 +299,7 @@ const EquipmentDetails = ({
 
 
                                 {/* Booking Notice */}
-                                <div className="flex items-start gap-2 rounded-xl bg-purple-500/10 border border-purple-400/20 p-3">
+                                <div className="equipment-booking-note flex items-start gap-2 rounded-xl p-3">
 
                                     <ShieldCheck size={17} className="text-purple-300 shrink-0 mt-0.5" />
 
@@ -415,7 +415,7 @@ const EquipmentDetails = ({
 
 
                                 {/* Price Summary */}
-                                <div className="rounded-xl bg-[#09090B]/70 border border-white/10 p-4 space-y-3">
+                                <div className="equipment-detail-tile equipment-price-summary rounded-xl p-4 space-y-3">
 
                                     <div className="flex items-center justify-between text-sm">
                                         <span className="text-[#A1A1AA]">
@@ -446,7 +446,7 @@ const EquipmentDetails = ({
                                 <Button
                                     type="button"
                                     disabled={!isAvailable || equipment.availableQuantity <= 0}
-                                    className="w-full h-12 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold disabled:opacity-50"
+                                    className="equipment-request-button w-full h-12 rounded-xl text-white font-bold disabled:opacity-50"
                                 >
                                     <CalendarDays size={17} className="mr-2" />
                                     Request Rental

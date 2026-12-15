@@ -56,7 +56,7 @@ export function Catalog({ params }: { params: CatalogParams }) {
     };
 
     return (
-        <main className="shell main pb-0">
+        <aside className="catalog-sidebar">
 
             {/* Heading */}
             <div className="section-heading">
@@ -80,7 +80,7 @@ export function Catalog({ params }: { params: CatalogParams }) {
 
 
             {/* Filters */}
-            <Card className="glass filters">
+            <Card className="glass filters catalog-filter-card">
 
                 {/* Search */}
                 <label className="search-field">
@@ -290,6 +290,6 @@ export function Catalog({ params }: { params: CatalogParams }) {
 
             </div>
 
-        </main>
+        </aside>
     );
 }

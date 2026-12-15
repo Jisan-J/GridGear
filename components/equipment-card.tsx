@@ -19,10 +19,10 @@ import {
 const EquipmentCard = ({ equipment }: { equipment: EquipmentDataType }) => {
 
     return (
-        <Card className="group overflow-hidden bg-[#1B1628]/80 border border-white/10 rounded-2xl hover:border-purple-400/40 hover:shadow-xl hover:shadow-purple-950/30 transition-all duration-300">
+        <Card className="marketplace-equipment-card group gap-0 overflow-hidden rounded-2xl p-0 transition-all duration-300 hover:-translate-y-1 hover:border-purple-300/50 hover:shadow-xl hover:shadow-purple-950/30">
 
             {/* Equipment Image */}
-            <div className="relative h-52 sm:h-56 overflow-hidden bg-[#272044]">
+            <div className="relative h-44 sm:h-48 overflow-hidden bg-[#272044]">
 
                 <Image
                     src={equipment.image}
@@ -65,7 +65,7 @@ const EquipmentCard = ({ equipment }: { equipment: EquipmentDataType }) => {
 
 
             {/* Card Content */}
-            <CardContent className="p-5 space-y-4">
+            <CardContent className="p-4 space-y-3">
 
                 {/* Name and Description */}
                 <div className="space-y-2">
