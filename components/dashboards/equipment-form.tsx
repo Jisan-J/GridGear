@@ -2,7 +2,7 @@ import { Action } from '@/components/action'
 import { Field, Options } from '@/components/field'
 import { Status } from '@/components/status'
 import { FiArrowRight } from 'react-icons/fi'
-import { categories, initialItems } from '@/data/market'
+import { categories } from '@/data/market'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 
@@ -35,9 +35,8 @@ export function EquipmentFields({ editing = false }: { editing?: boolean }) {
         <Field label="Equipment image"><Input type="file" accept="image/*" /></Field>
 
       </div>
-      <Field label="Description">
-        <textarea defaultValue={editing ? initialItems[0].description : undefined} /></Field>
-      <Field label="Rental terms and conditions"><textarea defaultValue={editing ? initialItems[0].terms : undefined} /></Field>
+      <Field label="Description"><textarea /></Field>
+      <Field label="Rental terms and conditions"><textarea /></Field>
       <div className="flex items-center gap-2 flex-wrap">
         <p className="muted">Owner: Jordan Lee</p>
         <Status tone={editing ? 'positive' : 'neutral'}>{editing ? 'Approved' : 'Pending admin approval'}</Status>

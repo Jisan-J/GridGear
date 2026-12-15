@@ -26,5 +26,5 @@ export function OwnerFrame({active,children,action}:{active:string;children:Reac
   return <Dashboard title="Welcome, Jordan" label="Owner workspace" copy="Manage your listings and see how often your equipment is rented." nav={ownerNav} active={active} metrics={ [['Listings posted',4,FiBox],['Approved',3,FiCheck],['Pending review',1,FiClock],['Units booked',1,FiCreditCard]] } action={action}>{children}</Dashboard>
 }
 export function AdminFrame({active,children}:{active:string;children:ReactNode}) {
-  return {/* <Dashboard title="Welcome, Sam" label="Admin workspace" copy="Review listings, manage users, and monitor rentals." nav={adminNav} active={active} metrics={ [['All equipment',7,FiBox],['Pending review',1,FiClock],['Registered users',4,FiUser],['Total rentals',1,FiCreditCard]] }>{children}</Dashboard> */}
+  return <Dashboard title="Welcome, Sam" label="Admin workspace" copy="Review listings, manage users, and monitor rentals." nav={adminNav} active={active} metrics={ [['All equipment',7,FiBox],['Pending review',1,FiClock],['Registered users',4,FiUser],['Total rentals',1,FiCreditCard]] }>{children}</Dashboard>
 }

@@ -1,1 +1,11 @@
-export { DashboardIndex as default } from '@/components/dashboards/gallery'
+import React from 'react';
+
+const page = () => {
+    return (
+        <div>
+            <h2>DashBoard</h2>
+        </div>
+    );
+};
+
+export default page;

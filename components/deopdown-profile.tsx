@@ -49,7 +49,7 @@ export default function DropdownProfile() {
             <DropdownMenuTrigger asChild>
 
                 <Avatar className="cursor-pointer">
-                    <AvatarImage src={`${userImage}`} alt="Profile" />
+                    <AvatarImage src={`${userImage}`} alt="Profile" referrerPolicy="no-referrer" />
                     <AvatarFallback>{userName?.slice(0,2).toUpperCase()}</AvatarFallback>
                 </Avatar>
 {/*                 <Button >{userName}</Button>

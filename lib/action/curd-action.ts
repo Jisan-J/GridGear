@@ -27,7 +27,7 @@ export const createEquipment = async (newEquipment: object) => {
 // Approve Equipment
 export const approveEquipment = async (id: string) => {
   const response = await fetch(
-    `${BASE_URL}/equipments/${id}`,
+    `${BASE_URL}/equipments/approve/${id}`,
     {
       method: "PATCH",
     }
