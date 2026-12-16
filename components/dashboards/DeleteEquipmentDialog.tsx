@@ -49,7 +49,7 @@ export default function DeleteEquipmentDialog({item}:{item:EquipmentDataType}) {
                 </Button>
             </AlertDialogTrigger>
 
-            <AlertDialogContent className="bg-[#1B1628] border-white/15 text-white">
+            <AlertDialogContent className="glass text-white">
 
                 <AlertDialogHeader>
                     <AlertDialogTitle>

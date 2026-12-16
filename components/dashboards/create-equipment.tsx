@@ -61,7 +61,7 @@ const handleCreateEquipment = async (
 };
 
   return (
-    <Card className="w-full border-white/15 bg-[#1B1628]/80 text-white rounded-[18px]">
+    <Card className="glass w-full text-white rounded-[18px]">
 
       <CardHeader>
         <CardTitle className="text-xl">Post New Equipment</CardTitle>
@@ -107,7 +107,7 @@ const handleCreateEquipment = async (
                   <SelectTrigger>
                     <SelectValue placeholder="Select category" />
                   </SelectTrigger>
-                  <SelectContent className="bg-primary">
+                  <SelectContent className="glass">
                     <SelectItem value="Construction">Construction</SelectItem>
                     <SelectItem value="Electrical">Electrical</SelectItem>
                     <SelectItem value="Industrial">Industrial</SelectItem>
@@ -156,7 +156,7 @@ const handleCreateEquipment = async (
                   <SelectTrigger>
                     <SelectValue placeholder="Select rental type" />
                   </SelectTrigger>
-                  <SelectContent className="bg-primary">
+                  <SelectContent className="glass">
                     <SelectItem value="Hourly">Hourly</SelectItem>
                     <SelectItem value="Daily">Daily</SelectItem>
                     <SelectItem value="Weekly">Weekly</SelectItem>

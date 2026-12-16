@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Image from "next/image";
 import { Check, X } from "lucide-react";
 import { toast } from "sonner";
@@ -71,7 +72,7 @@ export function PendingEquipmentTable({
   };
 
   return (
-    <Card className="bg-[#1B1628]/80 border-white/15 text-white rounded-[18px]">
+    <Card className="glass text-white rounded-[18px]">
 
       <CardHeader>
         <CardTitle className="text-xl">
@@ -108,8 +109,10 @@ export function PendingEquipmentTable({
 
                   {/* Equipment */}
                   <TableCell>
-                    <div className="flex items-center gap-3 min-w-[220px]">
-
+                    <Link
+                      href={`/equipment/${item._id}`}
+                      className="flex min-w-[220px] items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+                    >
                       <Image
                         src={item.image}
                         alt={item.name}
@@ -126,9 +129,12 @@ export function PendingEquipmentTable({
                         <p className="text-xs text-[#A1A1AA]">
                           {item.location}
                         </p>
-                      </div>
 
-                    </div>
+                        <p className="text-xs font-semibold text-purple-300">
+                          View details
+                        </p>
+                      </div>
+                    </Link>
                   </TableCell>
 
                   {/* Owner */}

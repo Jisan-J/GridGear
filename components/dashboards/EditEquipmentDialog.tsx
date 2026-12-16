@@ -132,7 +132,7 @@ export default function EditEquipmentDialog({
             </DialogTrigger>
 
 
-            <DialogContent className="w-[95vw] sm:max-w-2xl max-h-[90vh] overflow-y-auto bg-[#1B1628] border-white/15 text-white">
+            <DialogContent className="glass w-[95vw] sm:max-w-2xl max-h-[90vh] overflow-y-auto text-white">
 
                 <DialogHeader>
                     <DialogTitle className="text-xl font-bold">
@@ -181,7 +181,7 @@ export default function EditEquipmentDialog({
                                 <SelectValue placeholder="Select category" />
                             </SelectTrigger>
 
-                            <SelectContent>
+                            <SelectContent className="glass">
                                 <SelectItem value="Construction">Construction</SelectItem>
                                 <SelectItem value="Transportation">Transportation</SelectItem>
                                 <SelectItem value="Electronics">Electronics</SelectItem>
@@ -227,7 +227,7 @@ export default function EditEquipmentDialog({
                                 <SelectValue placeholder="Select rental type" />
                             </SelectTrigger>
 
-                            <SelectContent>
+                            <SelectContent className="glass">
                                 <SelectItem value="Hourly">Hourly</SelectItem>
                                 <SelectItem value="Daily">Daily</SelectItem>
                                 <SelectItem value="Weekly">Weekly</SelectItem>

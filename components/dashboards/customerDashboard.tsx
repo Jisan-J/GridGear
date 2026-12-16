@@ -35,10 +35,13 @@ import {
 } from "@/components/ui/table";
 import { getEquipments } from "@/lib/api/equipments";
 import { LogoutButton } from "@/components/dashboards/logout-button";
-import { EquipmentDataType } from "@/lib/eqtype";
+import { BookingDataType, EquipmentDataType } from "@/lib/eqtype";
 import EditProfileDialog from "./Edit-profile";
 import Image from "next/image";
 import { UserType } from "@/app/userType";
+import { getCustomerBookings } from "@/lib/api/booking";
+import Link from "next/link";
+import { Badge } from "../ui/badge";
 
 
 
@@ -46,12 +49,14 @@ import { UserType } from "@/app/userType";
 
 export default async function CustomerDashboard() {
 
-    const rentals: EquipmentDataType[] = await getEquipments();
     const session = await auth.api.getSession({ headers: await headers() });
+       const bookings = await getCustomerBookings(
+        session?.user.email || ""
+    );
     const user = session?.user;
 
     return (
-        <main className="min-h-screen bg-[#09090B] text-[#F4F4F5] relative overflow-clip">
+        <main className="min-h-screen text-[#F4F4F5] relative overflow-clip">
 
             {/* Background glow */}
             <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,rgba(124,58,237,0.13),transparent_45%)]" />
@@ -100,7 +105,7 @@ export default async function CustomerDashboard() {
                 >
 
                     {/* Sidebar Navigation */}
-                    <TabsList className="h-fit w-full lg:sticky lg:top-[92px] lg:self-start flex flex-col items-stretch justify-start gap-2 p-3 rounded-[20px] border border-white/15 bg-[#1B1628]/85">
+                    <TabsList className="glass h-fit w-full lg:sticky lg:top-[92px] lg:self-start flex flex-col items-stretch justify-start gap-2 p-3 rounded-[20px]">
 
                         <TabsTrigger
                             value="rentals"
@@ -157,99 +162,126 @@ export default async function CustomerDashboard() {
                     <div className="min-w-0 w-full relative">
 
                         {/* My Rentals Content */}
-                        <TabsContent
-                            value="rentals"
-                            className="mt-0 w-full outline-none focus-visible:ring-0"
-                        >
+                       <TabsContent
+    value="rentals"
+    className="mt-0 w-full outline-none focus-visible:ring-0"
+>
+    <div className="flex flex-col gap-4">
 
-                            <div className="rounded-[18px] border border-white/15 bg-[#1B1628]/80 overflow-hidden">
+        {bookings.length > 0 ? (
+            bookings.map((booking: BookingDataType) => (
 
-                                <div className="overflow-x-auto">
+                <div
+                    key={booking._id}
+                    className="dashboard-equipment-card glass group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 rounded-2xl p-4"
+                >
 
-                                    <Table className="w-full">
+                    {/* Equipment Image and Details */}
+                    <Link
+                        href={`/equipment/${booking.equipmentId}`}
+                        className="flex min-w-0 flex-1 flex-col gap-4 rounded-xl sm:flex-row sm:items-center sm:gap-5"
+                    >
 
-                                        <TableHeader>
-                                            <TableRow className="border-b border-white/15 hover:bg-transparent">
+                        <div className="relative w-full h-44 sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl">
+                            <Image
+                                src={booking.equipmentImage}
+                                alt={booking.equipmentName}
+                                fill
+                                sizes="80px"
+                                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                        </div>
 
-                                                <TableHead className="text-[#E4E4E7] text-base h-[53px]">
-                                                    Equipment
-                                                </TableHead>
+                        <div className="flex-1 min-w-0 space-y-2">
 
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Start date
-                                                </TableHead>
+                            {/* Name and Badges */}
+                            <div className="flex flex-wrap items-center gap-2">
 
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    End date
-                                                </TableHead>
+                                <h3 className="text-base font-bold text-white">
+                                    {booking.equipmentName}
+                                </h3>
 
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Booking date
-                                                </TableHead>
+                                <Badge
+                                    className={`${
+                                        booking.payment.status === "paid"
+                                            ? "bg-emerald-500/10 text-emerald-300 border border-emerald-400/20"
+                                            : "bg-amber-500/10 text-amber-300 border border-amber-400/20"
+                                    }`}
+                                >
+                                    {booking.payment.status}
+                                </Badge>
 
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Total
-                                                </TableHead>
+                                <Badge className="bg-purple-500/10 text-purple-200 border border-purple-400/20">
+                                    {booking.rentalType}
+                                </Badge>
 
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Payment
-                                                </TableHead>
-
-                                                <TableHead className="text-[#E4E4E7] text-base">
-                                                    Status
-                                                </TableHead>
-
-                                            </TableRow>
-                                        </TableHeader>
-
-                                        <TableBody>
-
-                                            {rentals.map((rental: EquipmentDataType, idx) => (
-                                                <TableRow
-                                                    key={idx}
-                                                    className="border-b-0 hover:bg-white/[0.03] [&>*]:text-[14px]"
-                                                >
-
-                                                    <TableCell className="font-semibold text-[#F4F4F5] py-5">
-                                                        {rental.name}
-                                                    </TableCell>
-
-                                                    <TableCell className="text-[#E4E4E7] whitespace-nowrap">
-                                                        {rental.location}
-                                                    </TableCell>
-
-                                                    <TableCell className="text-[#E4E4E7] whitespace-nowrap">
-                                                        {rental.category}
-                                                    </TableCell>
-
-                                                    <TableCell className="text-[#E4E4E7] whitespace-nowrap">
-                                                        {rental.availableQuantity}
-                                                    </TableCell>
-
-                                                    <TableCell className="font-medium text-white">
-                                                        {rental.rentalType}
-                                                    </TableCell>
-
-                                                    <TableCell>
-                                                        <StatusBadge color="bg-emerald-300" dot="text-emerald-200 bg-emerald-500/10 border border-emerald-400/20" label={String(rental.rentalPrice)} />
-                                                    </TableCell>
-                                                    <TableCell >
-                                                        <StatusBadge color={rental.status=='pending'?`bg-red-400`:"bg-emerald-300"} dot={rental.status=='pending'?`text-red-200 bg-red-500/10 border border-red-400/20`:"text-emerald-200 bg-emerald-500/10 border border-emerald-400/20"} label={rental.status}/>
-                                                    </TableCell>
-
-
-
-                                                </TableRow>
-                                            ))}
-
-                                        </TableBody>
-
-                                    </Table>
-
-                                </div>
                             </div>
 
-                        </TabsContent>
+                            {/* Booking Dates */}
+                            <p className="text-sm text-[#A1A1AA]">
+                                Rental Period: {booking.startDate} - {booking.endDate}
+                            </p>
+
+                            {/* Price and Quantity */}
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+
+                                <p className="font-semibold text-cyan-400">
+                                    ৳{booking.totalPrice.toLocaleString()}
+                                    <span className="text-xs text-[#A1A1AA] font-normal">
+                                        {" "}Total Price
+                                    </span>
+                                </p>
+
+                                <span className="hidden sm:block text-white/30">•</span>
+
+                                <p className="text-emerald-300 font-medium">
+                                    Quantity: {booking.quantity} units
+                                </p>
+
+                            </div>
+
+                            {/* Owner */}
+                            <p className="text-xs text-[#A1A1AA]">
+                                Owner: {booking.owner.name}
+                            </p>
+
+                            <p className="text-xs font-semibold text-purple-300">
+                                View equipment details
+                            </p>
+
+                        </div>
+
+                    </Link>
+
+                    {/* Booking Information */}
+                    <div className="flex flex-row sm:flex-col lg:flex-row gap-2 sm:justify-center shrink-0">
+
+                        <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+                            <p className="text-xs text-[#A1A1AA]">
+                                Booking ID
+                            </p>
+                            <p className="text-xs text-white font-medium">
+                                #{booking._id.slice(-8)}
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            ))
+        ) : (
+
+            <div className="glass text-center py-16 rounded-2xl">
+                <p className="text-[#A1A1AA]">
+                    No bookings found.
+                </p>
+            </div>
+
+        )}
+
+    </div>
+</TabsContent>
 
                         {/* Favorites Content */}
                         <TabsContent
@@ -257,7 +289,7 @@ export default async function CustomerDashboard() {
                             className="mt-0 w-full outline-none focus-visible:ring-0"
                         >
 
-                            <Card className="bg-[#1B1628]/80 border-white/15 text-white rounded-[18px]">
+                            <Card className="glass text-white rounded-[18px]">
                                 <CardContent className="p-8 text-[#A1A1AA]">
                                     Your saved equipment will appear here.
                                 </CardContent>
@@ -272,7 +304,7 @@ export default async function CustomerDashboard() {
                             className="mt-0 w-full outline-none focus-visible:ring-0"
                         >
 
-                            <Card className="bg-[#1B1628]/80 border-white/15 text-white rounded-[18px]">
+                            <Card className="glass text-white rounded-[18px]">
 
                                 <CardContent className="p-8 space-y-5">
                                     <div>

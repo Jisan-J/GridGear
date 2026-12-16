@@ -44,7 +44,7 @@ export default function EditProfileDialog({
         </Button>
       </DialogTrigger>
 
-      <DialogContent className="bg-[#1B1628] border-white/15 text-white sm:max-w-md  my-5">
+      <DialogContent className="glass text-white sm:max-w-md my-5">
 
         <DialogHeader>
           <DialogTitle className="text-xl">

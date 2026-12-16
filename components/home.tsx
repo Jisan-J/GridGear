@@ -1,6 +1,7 @@
 import { categories } from '@/data/market'
 import { Suspense } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { FaStar } from 'react-icons/fa'
 import { FiArrowRight, FiChevronRight, FiClock, FiCreditCard, FiShield, FiTag } from 'react-icons/fi'
 import type { IconType } from 'react-icons'
@@ -107,8 +108,26 @@ export function Home() {
     <section className="home-section">
       <div title="Browse by category" />
       <div className="category-grid">
-        {categories.map(([name, Icon]) => <Button key={name} type="button" variant="outline" className="glass category-card"><span className="icon-tile"><Icon size={23} className="shrink-0" aria-hidden="true" /></span>
-          <span>{name}</span><FiChevronRight size={15} className="shrink-0" aria-hidden="true" /></Button>)}
+        {categories.map(([name, Icon]) => (
+          <Button
+            asChild
+            key={name}
+            variant="outline"
+            className="glass category-card"
+          >
+            <Link href={`/equipment?category=${encodeURIComponent(name)}`}>
+              <span className="icon-tile">
+                <Icon size={23} className="shrink-0" aria-hidden="true" />
+              </span>
+              <span>{name}</span>
+              <FiChevronRight
+                size={15}
+                className="shrink-0"
+                aria-hidden="true"
+              />
+            </Link>
+          </Button>
+        ))}
       </div>
     </section>
 

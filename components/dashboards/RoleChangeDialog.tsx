@@ -53,7 +53,7 @@ export default function RoleChangeDialog({ role }: Props) {
           <SelectValue placeholder="Select role" />
         </SelectTrigger>
 
-        <SelectContent className="border-white/15 bg-[#1B1628] text-white">
+        <SelectContent className="glass text-white">
           <SelectItem value="admin">Admin</SelectItem>
           <SelectItem value="owner">Owner</SelectItem>
           <SelectItem value="customer">Customer</SelectItem>
@@ -61,7 +61,7 @@ export default function RoleChangeDialog({ role }: Props) {
       </Select>
 
       <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogContent className="border border-white/15 bg-[#1B1628] text-white">
+        <AlertDialogContent className="glass text-white">
 
           <AlertDialogHeader>
             <AlertDialogTitle>

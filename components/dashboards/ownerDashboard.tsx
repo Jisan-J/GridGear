@@ -35,12 +35,14 @@ import {
 } from "@/components/ui/table";
 import { getEquipments, getOwnerEquipments } from "@/lib/api/equipments";
 import { LogoutButton } from "@/components/dashboards/logout-button";
-import { EquipmentDataType } from "@/lib/eqtype";
+import { BookingDataType, EquipmentDataType } from "@/lib/eqtype";
 import Image from "next/image";
+import Link from "next/link";
 import { Badge } from "../ui/badge";
 import EditEquipmentDialog from "./EditEquipmentDialog";
 import DeleteEquipmentDialog from "./DeleteEquipmentDialog";
 import { CreateEquipment } from "./create-equipment";
+import { getCustomerBookings } from "@/lib/api/booking";
 
 
 
@@ -63,9 +65,14 @@ export default async function OwnerDashboard() {
     const rentals: EquipmentDataType[] = await getOwnerEquipments();
     const session = await auth.api.getSession({ headers: await headers() });
     const user = session?.user;
+  
+
+    const bookings = await getCustomerBookings(
+        session?.user.email || ""
+    );
 
     return (
-        <main className="min-h-screen bg-[#09090B] text-[#F4F4F5] relative overflow-clip">
+        <main className="min-h-screen text-[#F4F4F5] relative overflow-clip">
 
             {/* Background glow */}
             <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,rgba(124,58,237,0.13),transparent_45%)]" />
@@ -111,7 +118,7 @@ export default async function OwnerDashboard() {
                 >
 
                     {/* Sidebar Navigation */}
-                    <TabsList className="h-fit w-full lg:sticky lg:top-[92px] lg:self-start flex flex-col items-stretch justify-start gap-2 p-3 rounded-[20px] border border-white/15 bg-[#1B1628]/85">
+                    <TabsList className="glass h-fit w-full lg:sticky lg:top-[92px] lg:self-start flex flex-col items-stretch justify-start gap-2 p-3 rounded-[20px]">
 
                         <TabsTrigger
                             value="rentals"
@@ -160,6 +167,22 @@ export default async function OwnerDashboard() {
                             Post New Equipment
                         </TabsTrigger>
 
+
+                        <TabsTrigger
+                            value="bookings"
+                            className="w-full justify-start gap-3 px-3 py-4 rounded-xl text-base font-semibold
+              text-[#D4D4D8] bg-transparent
+              border-0 shadow-none outline-none
+              focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none
+              data-[state=active]:bg-[#49316F]
+              data-[state=active]:text-white
+              data-[state=active]:border-0
+              data-[state=active]:shadow-none
+              hover:bg-white/5"
+                        >
+                            <FiUser size={21} />
+                            Bookings
+                        </TabsTrigger>
                         <TabsTrigger
                             value="profile"
                             className="w-full justify-start gap-3 px-3 py-4 rounded-xl text-base font-semibold
@@ -194,78 +217,84 @@ export default async function OwnerDashboard() {
 
                                         <div
                                             key={idx}
-                                            className="group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 rounded-2xl border border-white/10 bg-[#1B1628]/80 p-4 hover:border-purple-400/40 hover:bg-[#272044]/70 transition-all duration-300"
+                                            className="dashboard-equipment-card glass group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 rounded-2xl p-4"
                                         >
 
-                                            {/* Equipment Image */}
-                                            <div className="relative w-full h-44 sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl">
-                                                <Image
-                                                    src={rental?.image}
-                                                    alt={rental?.name}
-                                                    fill
-                                                    sizes="80px"
-                                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                                                />
-                                            </div>
+                                            <Link
+                                                href={`/equipment/${rental._id}`}
+                                                className="flex min-w-0 flex-1 flex-col gap-4 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 sm:flex-row sm:items-center sm:gap-5"
+                                            >
+                                                {/* Equipment Image */}
+                                                <div className="relative w-full h-44 sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl">
+                                                    <Image
+                                                        src={rental?.image}
+                                                        alt={rental?.name}
+                                                        fill
+                                                        sizes="80px"
+                                                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                                    />
+                                                </div>
 
-                                            {/* Equipment Details */}
-                                            <div className="flex-1 min-w-0 space-y-2">
+                                                {/* Equipment Details */}
+                                                <div className="flex-1 min-w-0 space-y-2">
 
-                                                {/* Name and Category */}
-                                                <div className="flex flex-wrap items-center gap-2">
+                                                    {/* Name and Category */}
+                                                    <div className="flex flex-wrap items-center gap-2">
 
-                                                    <h3 className="text-base font-bold text-white">
-                                                        {rental?.name}
-                                                    </h3>
+                                                        <h3 className="text-base font-bold text-white">
+                                                            {rental?.name}
+                                                        </h3>
 
-                                                    <Badge
-                                                        className={`${rental?.status === "pending"
+                                                        <Badge
+                                                            className={`${rental?.status === "pending"
                                                                 ? "bg-red-500/10 text-red-300 border border-red-400/20"
                                                                 : rental?.status === "approved"
                                                                     ? "bg-emerald-500/10 text-emerald-300 border border-emerald-400/20"
                                                                     : "bg-gray-500/10 text-gray-300 border border-gray-400/20"
-                                                            }`}
-                                                    >
-                                                        {rental?.status}
-                                                    </Badge>
+                                                                }`}
+                                                        >
+                                                            {rental?.status}
+                                                        </Badge>
 
-                                                    <Badge className="bg-purple-500/10 text-purple-200 border border-purple-400/20">
-                                                        {rental?.category}
-                                                    </Badge>
+                                                        <Badge className="bg-purple-500/10 text-purple-200 border border-purple-400/20">
+                                                            {rental?.category}
+                                                        </Badge>
 
-                                                </div>
+                                                    </div>
 
-                                                {/* Location */}
-                                                <p className="text-sm text-[#A1A1AA] truncate">
-                                                    Location: {rental?.location}
-                                                </p>
-
-                                                {/* Price and Stock */}
-                                                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-
-                                                    <p className="font-semibold text-cyan-400">
-                                                        ৳{rental?.rentalPrice}
-                                                        <span className="text-xs text-[#A1A1AA] font-normal">
-                                                            {" "}/ {rental?.rentalType.toLowerCase()}
-                                                        </span>
+                                                    {/* Location */}
+                                                    <p className="text-sm text-[#A1A1AA] truncate">
+                                                        Location: {rental?.location}
                                                     </p>
 
-                                                    <span className="hidden sm:block text-white/30">•</span>
+                                                    {/* Price and Stock */}
+                                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
 
-                                                    <p className="text-emerald-300 font-medium">
-                                                        Available Stock: {rental?.availableQuantity} units
+                                                        <p className="font-semibold text-cyan-400">
+                                                            ৳{rental?.rentalPrice}
+                                                            <span className="text-xs text-[#A1A1AA] font-normal">
+                                                                {" "}/ {rental?.rentalType.toLowerCase()}
+                                                            </span>
+                                                        </p>
+
+                                                        <span className="hidden sm:block text-white/30">•</span>
+
+                                                        <p className="text-emerald-300 font-medium">
+                                                            Available Stock: {rental?.availableQuantity} units
+                                                        </p>
+
+                                                    </div>
+
+                                                    {/* Owner */}
+                                                    <p className="text-xs text-[#A1A1AA]">
+                                                        Owner: {rental?.owner.name}
                                                     </p>
 
+                                                    <p className="text-xs font-semibold text-purple-300">
+                                                        View details
+                                                    </p>
                                                 </div>
-
-                                                {/* Owner */}
-                                                <p className="text-xs text-[#A1A1AA]">
-                                                    Owner: {rental?.owner.name}
-                                                </p>
-
-                                            </div>
-
-                                            {/* View Details */}
+                                            </Link>
 
                                             {/* Action Buttons */}
                                             <div className="flex flex-row sm:flex-col lg:flex-row gap-2 sm:justify-center shrink-0">
@@ -284,7 +313,7 @@ export default async function OwnerDashboard() {
                                     ))
                                 ) : (
 
-                                    <div className="text-center py-16 rounded-2xl border border-white/10 bg-[#1B1628]/80">
+                                    <div className="glass text-center py-16 rounded-2xl">
                                         <p className="text-[#A1A1AA]">
                                             No equipment found.
                                         </p>
@@ -308,7 +337,7 @@ export default async function OwnerDashboard() {
                             className="mt-0 w-full outline-none focus-visible:ring-0"
                         >
 
-                            <Card className="bg-[#1B1628]/80 border-white/15 text-white rounded-[18px]">
+                            <Card className="glass text-white rounded-[18px]">
                                 <CardContent className="p-8 text-[#A1A1AA]">
                                     Your saved equipment will appear here.
                                 </CardContent>
@@ -323,7 +352,7 @@ export default async function OwnerDashboard() {
                             className="mt-0 w-full outline-none focus-visible:ring-0"
                         >
 
-                            <Card className="bg-[#1B1628]/80 border-white/15 text-white rounded-[18px]">
+                            <Card className="glass text-white rounded-[18px]">
 
                                 <CardContent className="p-8 space-y-5">
 
@@ -362,6 +391,132 @@ export default async function OwnerDashboard() {
                             </Card>
 
                         </TabsContent>
+
+
+
+                        {/* Booking */}
+
+                        
+<TabsContent
+    value="bookings"
+    className="mt-0 w-full outline-none focus-visible:ring-0"
+>
+    <div className="flex flex-col gap-4">
+
+        {bookings.length > 0 ? (
+            bookings.map((booking: BookingDataType) => (
+
+                <div
+                    key={booking._id}
+                    className="dashboard-equipment-card glass group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 rounded-2xl p-4"
+                >
+
+                    {/* Equipment Image and Details */}
+                    <Link
+                        href={`/equipment/${booking.equipmentId}`}
+                        className="flex min-w-0 flex-1 flex-col gap-4 rounded-xl sm:flex-row sm:items-center sm:gap-5"
+                    >
+
+                        <div className="relative w-full h-44 sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl">
+                            <Image
+                                src={booking.equipmentImage}
+                                alt={booking.equipmentName}
+                                fill
+                                sizes="80px"
+                                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                        </div>
+
+                        <div className="flex-1 min-w-0 space-y-2">
+
+                            {/* Name and Badges */}
+                            <div className="flex flex-wrap items-center gap-2">
+
+                                <h3 className="text-base font-bold text-white">
+                                    {booking.equipmentName}
+                                </h3>
+
+                                <Badge
+                                    className={`${
+                                        booking.payment.status === "paid"
+                                            ? "bg-emerald-500/10 text-emerald-300 border border-emerald-400/20"
+                                            : "bg-amber-500/10 text-amber-300 border border-amber-400/20"
+                                    }`}
+                                >
+                                    {booking.payment.status}
+                                </Badge>
+
+                                <Badge className="bg-purple-500/10 text-purple-200 border border-purple-400/20">
+                                    {booking.rentalType}
+                                </Badge>
+
+                            </div>
+
+                            {/* Booking Dates */}
+                            <p className="text-sm text-[#A1A1AA]">
+                                Rental Period: {booking.startDate} - {booking.endDate}
+                            </p>
+
+                            {/* Price and Quantity */}
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+
+                                <p className="font-semibold text-cyan-400">
+                                    ৳{booking.totalPrice.toLocaleString()}
+                                    <span className="text-xs text-[#A1A1AA] font-normal">
+                                        {" "}Total Price
+                                    </span>
+                                </p>
+
+                                <span className="hidden sm:block text-white/30">•</span>
+
+                                <p className="text-emerald-300 font-medium">
+                                    Quantity: {booking.quantity} units
+                                </p>
+
+                            </div>
+
+                            {/* Owner */}
+                            <p className="text-xs text-[#A1A1AA]">
+                                Owner: {booking.owner.name}
+                            </p>
+
+                            <p className="text-xs font-semibold text-purple-300">
+                                View equipment details
+                            </p>
+
+                        </div>
+
+                    </Link>
+
+                    {/* Booking Information */}
+                    <div className="flex flex-row sm:flex-col lg:flex-row gap-2 sm:justify-center shrink-0">
+
+                        <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+                            <p className="text-xs text-[#A1A1AA]">
+                                Booking ID
+                            </p>
+                            <p className="text-xs text-white font-medium">
+                                #{booking._id.slice(-8)}
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            ))
+        ) : (
+
+            <div className="glass text-center py-16 rounded-2xl">
+                <p className="text-[#A1A1AA]">
+                    No bookings found.
+                </p>
+            </div>
+
+        )}
+
+    </div>
+</TabsContent>
 
                     </div>
 

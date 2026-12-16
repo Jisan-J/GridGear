@@ -40,6 +40,7 @@ import { getEquipments, getOwner, getPendingEquipments, getUsers } from "@/lib/a
 import { LogoutButton } from "@/components/dashboards/logout-button";
 import { EquipmentDataType } from "@/lib/eqtype";
 import { UserType } from "@/app/userType";
+import Link from "next/link";
 import RoleChangeDialog from "./RoleChangeDialog";
 import EditProfileDialog from "./Edit-profile";
 import { Check, X } from "lucide-react";
@@ -61,7 +62,7 @@ export default async function AdminDashboard() {
     const user = session?.user;
 
     return (
-        <main className="min-h-screen bg-[#09090B] text-[#F4F4F5] relative overflow-clip">
+        <main className="min-h-screen text-[#F4F4F5] relative overflow-clip">
 
             {/* Background glow */}
             <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,rgba(124,58,237,0.13),transparent_45%)]" />
@@ -105,7 +106,7 @@ export default async function AdminDashboard() {
                 >
 
                     {/* Sidebar Navigation */}
-                    <TabsList className="h-fit w-full lg:sticky lg:top-[92px] lg:self-start flex flex-col items-stretch justify-start gap-2 p-3 rounded-[20px] border border-white/15 bg-[#1B1628]/85">
+                    <TabsList className="glass h-fit w-full lg:sticky lg:top-[92px] lg:self-start flex flex-col items-stretch justify-start gap-2 p-3 rounded-[20px]">
 
                         <TabsTrigger
                             value="rentals"
@@ -170,22 +171,26 @@ export default async function AdminDashboard() {
 
                                         <div
                                             key={rental._id}
-                                            className="group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 rounded-2xl border border-white/10 bg-[#1B1628]/80 p-4 hover:border-purple-400/40 hover:bg-[#272044]/70 transition-all duration-300"
+                                            className="dashboard-equipment-card glass group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 rounded-2xl p-4"
                                         >
 
-                                            {/* Equipment Image */}
-                                            <div className="relative w-full h-44 sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl">
-                                                <Image
-                                                    src={rental.image}
-                                                    alt={rental.name}
-                                                    fill
-                                                    sizes="80px"
-                                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                                                />
-                                            </div>
+                                            <Link
+                                                href={`/equipment/${rental._id}`}
+                                                className="flex min-w-0 flex-1 flex-col gap-4 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 sm:flex-row sm:items-center sm:gap-5"
+                                            >
+                                                {/* Equipment Image */}
+                                                <div className="relative w-full h-44 sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl">
+                                                    <Image
+                                                        src={rental.image}
+                                                        alt={rental.name}
+                                                        fill
+                                                        sizes="80px"
+                                                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                                    />
+                                                </div>
 
-                                            {/* Equipment Details */}
-                                            <div className="flex-1 min-w-0 space-y-2">
+                                                {/* Equipment Details */}
+                                                <div className="flex-1 min-w-0 space-y-2">
 
                                                 {/* Name and Category */}
                                                 <div className="flex flex-wrap items-center gap-2">
@@ -232,9 +237,11 @@ export default async function AdminDashboard() {
                                                     Owner: {rental.owner.name}
                                                 </p>
 
-                                            </div>
-
-                                            {/* View Details */}
+                                                    <p className="text-xs font-semibold text-purple-300">
+                                                        View details
+                                                    </p>
+                                                </div>
+                                            </Link>
 
                                             {/* Action Buttons */}
                                             <div className="flex flex-row sm:flex-col lg:flex-row gap-2 sm:justify-center shrink-0">
@@ -253,7 +260,7 @@ export default async function AdminDashboard() {
                                     ))
                                 ) : (
 
-                                    <div className="text-center py-16 rounded-2xl border border-white/10 bg-[#1B1628]/80">
+                                    <div className="glass text-center py-16 rounded-2xl">
                                         <p className="text-[#A1A1AA]">
                                             No equipment found.
                                         </p>
@@ -282,7 +289,7 @@ export default async function AdminDashboard() {
                             value="allOwners"
                             className="mt-0 w-full outline-none focus-visible:ring-0"
                         >
-                            <div className="rounded-[18px] border border-white/15 bg-[#1B1628]/80 overflow-hidden">
+                            <div className="glass rounded-[18px] overflow-hidden">
                                 <div className="overflow-x-auto">
                                     <Table className="w-full">
 
@@ -346,7 +353,7 @@ export default async function AdminDashboard() {
                             value="allUsers"
                             className="mt-0 w-full outline-none focus-visible:ring-0"
                         >
-                            <div className="rounded-[18px] border border-white/15 bg-[#1B1628]/80 overflow-hidden">
+                            <div className="glass rounded-[18px] overflow-hidden">
                                 <div className="overflow-x-auto">
                                     <Table className="w-full">
 
@@ -412,7 +419,7 @@ export default async function AdminDashboard() {
                             className="mt-0 w-full outline-none focus-visible:ring-0"
                         >
 
-                            <Card className="bg-[#1B1628]/80 border-white/15 text-white rounded-[18px]">
+                            <Card className="glass text-white rounded-[18px]">
 
                                 <CardContent className="p-8 space-y-5">
                                     <div>

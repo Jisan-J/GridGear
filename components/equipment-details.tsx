@@ -14,13 +14,19 @@ import {
     Phone,
     ShieldCheck,
 } from "lucide-react";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
 
 
-const EquipmentDetails = ({
+const EquipmentDetails = async ({
     equipment,
 }: {
     equipment: EquipmentDataType;
 }) => {
+    const session = await auth.api.getSession({
+        headers: await headers(),
+    })
+
 
     const isAvailable = equipment.status === "approved";
 
@@ -270,7 +276,13 @@ const EquipmentDetails = ({
 
                     {/* RIGHT SIDE - RENTAL BOOKING */}
                     <div className="lg:col-span-1">
-                        <EquipmentBookingPanel equipment={equipment} />
+                        <EquipmentBookingPanel
+                            equipment={equipment}
+                            customer={{
+                                name: session?.user.name || "",
+                                email: session?.user.email || "",
+                            }}
+                        />
                     </div>
 
                 </div>
