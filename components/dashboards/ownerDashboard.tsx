@@ -183,114 +183,121 @@ export default async function OwnerDashboard() {
                     <div className="min-w-0 w-full">
 
                         {/* My Rentals Content */}
-                         <TabsContent
-                                                  value="rentals"
-                                                  className="mt-0 w-full outline-none focus-visible:ring-0"
-                                              >
-                                                  <div className="flex flex-col gap-4">
-                      
-                                                      {rentals.length > 0 ? (
-                                                          rentals.map((rental: EquipmentDataType) => (
-                      
-                                                              <div
-                                                                  key={rental._id}
-                                                                  className="group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 rounded-2xl border border-white/10 bg-[#1B1628]/80 p-4 hover:border-purple-400/40 hover:bg-[#272044]/70 transition-all duration-300"
-                                                              >
-                      
-                                                                  {/* Equipment Image */}
-                                                                  <div className="relative w-full h-44 sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl">
-                                                                      <Image
-                                                                          src={rental.image}
-                                                                          alt={rental.name}
-                                                                          fill
-                                                                          sizes="80px"
-                                                                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                                                                      />
-                                                                  </div>
-                      
-                                                                  {/* Equipment Details */}
-                                                                  <div className="flex-1 min-w-0 space-y-2">
-                      
-                                                                      {/* Name and Category */}
-                                                                      <div className="flex flex-wrap items-center gap-2">
-                      
-                                                                          <h3 className="text-base font-bold text-white">
-                                                                              {rental.name}
-                                                                          </h3>
-                      
-                                                                          <Badge className="bg-emerald-500/10 text-emerald-300 border border-emerald-400/20">
-                                                                              Approved
-                                                                          </Badge>
-                      
-                                                                          <Badge className="bg-purple-500/10 text-purple-200 border border-purple-400/20">
-                                                                              {rental.category}
-                                                                          </Badge>
-                      
-                                                                      </div>
-                      
-                                                                      {/* Location */}
-                                                                      <p className="text-sm text-[#A1A1AA] truncate">
-                                                                          Location: {rental.location}
-                                                                      </p>
-                      
-                                                                      {/* Price and Stock */}
-                                                                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-                      
-                                                                          <p className="font-semibold text-cyan-400">
-                                                                              ৳{rental.rentalPrice}
-                                                                              <span className="text-xs text-[#A1A1AA] font-normal">
-                                                                                  {" "}/ {rental.rentalType.toLowerCase()}
-                                                                              </span>
-                                                                          </p>
-                      
-                                                                          <span className="hidden sm:block text-white/30">•</span>
-                      
-                                                                          <p className="text-emerald-300 font-medium">
-                                                                              Available Stock: {rental.availableQuantity} units
-                                                                          </p>
-                      
-                                                                      </div>
-                      
-                                                                      {/* Owner */}
-                                                                      <p className="text-xs text-[#A1A1AA]">
-                                                                          Owner: {rental.owner.name}
-                                                                      </p>
-                      
-                                                                  </div>
-                      
-                                                                  {/* View Details */}
-                      
-                                                                  {/* Action Buttons */}
-                                                                  <div className="flex flex-row sm:flex-col lg:flex-row gap-2 sm:justify-center shrink-0">
-                      
-                                                                      {/* Edit Button */}
-                                                                      <EditEquipmentDialog equipment={rental} />
-                      
-                                                                      {/* Delete Dialog */}
-                                                                      <DeleteEquipmentDialog item={rental}/>
-                      
-                                                                  </div>
-                      
-                      
-                                                              </div>
-                      
-                                                          ))
-                                                      ) : (
-                      
-                                                          <div className="text-center py-16 rounded-2xl border border-white/10 bg-[#1B1628]/80">
-                                                              <p className="text-[#A1A1AA]">
-                                                                  No equipment found.
-                                                              </p>
-                                                          </div>
-                      
-                                                      )}
-                      
-                                                  </div>
-                                              </TabsContent>
+                        <TabsContent
+                            value="rentals"
+                            className="mt-0 w-full outline-none focus-visible:ring-0"
+                        >
+                            <div className="flex flex-col gap-4">
+
+                                {rentals.length > 0 ? (
+                                    rentals.map((rental: EquipmentDataType, idx: number) => (
+
+                                        <div
+                                            key={idx}
+                                            className="group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 rounded-2xl border border-white/10 bg-[#1B1628]/80 p-4 hover:border-purple-400/40 hover:bg-[#272044]/70 transition-all duration-300"
+                                        >
+
+                                            {/* Equipment Image */}
+                                            <div className="relative w-full h-44 sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl">
+                                                <Image
+                                                    src={rental?.image}
+                                                    alt={rental?.name}
+                                                    fill
+                                                    sizes="80px"
+                                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                                />
+                                            </div>
+
+                                            {/* Equipment Details */}
+                                            <div className="flex-1 min-w-0 space-y-2">
+
+                                                {/* Name and Category */}
+                                                <div className="flex flex-wrap items-center gap-2">
+
+                                                    <h3 className="text-base font-bold text-white">
+                                                        {rental?.name}
+                                                    </h3>
+
+                                                    <Badge
+                                                        className={`${rental?.status === "pending"
+                                                                ? "bg-red-500/10 text-red-300 border border-red-400/20"
+                                                                : rental?.status === "approved"
+                                                                    ? "bg-emerald-500/10 text-emerald-300 border border-emerald-400/20"
+                                                                    : "bg-gray-500/10 text-gray-300 border border-gray-400/20"
+                                                            }`}
+                                                    >
+                                                        {rental?.status}
+                                                    </Badge>
+
+                                                    <Badge className="bg-purple-500/10 text-purple-200 border border-purple-400/20">
+                                                        {rental?.category}
+                                                    </Badge>
+
+                                                </div>
+
+                                                {/* Location */}
+                                                <p className="text-sm text-[#A1A1AA] truncate">
+                                                    Location: {rental?.location}
+                                                </p>
+
+                                                {/* Price and Stock */}
+                                                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+
+                                                    <p className="font-semibold text-cyan-400">
+                                                        ৳{rental?.rentalPrice}
+                                                        <span className="text-xs text-[#A1A1AA] font-normal">
+                                                            {" "}/ {rental?.rentalType.toLowerCase()}
+                                                        </span>
+                                                    </p>
+
+                                                    <span className="hidden sm:block text-white/30">•</span>
+
+                                                    <p className="text-emerald-300 font-medium">
+                                                        Available Stock: {rental?.availableQuantity} units
+                                                    </p>
+
+                                                </div>
+
+                                                {/* Owner */}
+                                                <p className="text-xs text-[#A1A1AA]">
+                                                    Owner: {rental?.owner.name}
+                                                </p>
+
+                                            </div>
+
+                                            {/* View Details */}
+
+                                            {/* Action Buttons */}
+                                            <div className="flex flex-row sm:flex-col lg:flex-row gap-2 sm:justify-center shrink-0">
+
+                                                {/* Edit Button */}
+                                                <EditEquipmentDialog equipment={rental} />
+
+                                                {/* Delete Dialog */}
+                                                <DeleteEquipmentDialog item={rental} />
+
+                                            </div>
+
+
+                                        </div>
+
+                                    ))
+                                ) : (
+
+                                    <div className="text-center py-16 rounded-2xl border border-white/10 bg-[#1B1628]/80">
+                                        <p className="text-[#A1A1AA]">
+                                            No equipment found.
+                                        </p>
+                                    </div>
+
+                                )}
+
+                            </div>
+                        </TabsContent>
                         {/* My Rentals postEquipment */}
                         <TabsContent
                             value="postEquipment">
-                                <CreateEquipment/>
+                            <CreateEquipment />
 
                         </TabsContent>
 
@@ -361,54 +368,7 @@ export default async function OwnerDashboard() {
                 </Tabs>
 
             </div>
+
         </main>
-    );
-}
-
-
-// Statistics Card Component
-function StatCard({
-    icon,
-    value,
-    label,
-}: {
-    icon: ReactNode;
-    value: string;
-    label: string;
-}) {
-    return (
-        <Card className="bg-[#1B1628]/75 border border-white/15 rounded-[17px] shadow-none text-white">
-
-            <CardContent className="flex items-center gap-4 p-5">
-
-                <div className="w-[53px] h-[53px] rounded-xl flex items-center justify-center text-purple-200 text-2xl bg-purple-500/20 border border-purple-400/30">
-                    {icon}
-                </div>
-
-                <div>
-                    <h3 className="text-3xl font-bold leading-none">
-                        {value}
-                    </h3>
-
-                    <p className="text-[#A1A1AA] mt-1 text-lg">
-                        {label}
-                    </p>
-                </div>
-
-            </CardContent>
-        </Card>
-    );
-}
-
-
-// Payment and Booking Status
-function StatusBadge({ label, dot, color }: { label: string, color: string, dot: string }) {
-    return (
-        <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm ${dot} whitespace-nowrap`}>
-
-            <span className={`w-2 h-2 rounded-full ${color}  `} />
-
-            {label}
-        </span>
     );
 }

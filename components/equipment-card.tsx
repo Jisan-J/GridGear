@@ -1,8 +1,14 @@
 
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 
 import { EquipmentDataType } from "@/lib/eqtype";
+import {
+    EQUIPMENT_RETURN_PATH_KEY,
+    EQUIPMENT_RETURN_SCROLL_KEY,
+} from "@/lib/equipment-navigation";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,7 +18,6 @@ import {
     MapPin,
     Package,
     ArrowUpRight,
-    Clock,
 } from "lucide-react";
 
 
@@ -143,7 +148,29 @@ const EquipmentCard = ({ equipment }: { equipment: EquipmentDataType }) => {
                     asChild
                     className="w-full bg-purple-600/10 hover:bg-purple-700/30 text-white rounded-xl group/btn"
                 >
-                    <Link href={`/equipment/${equipment._id}`}>
+                    <Link
+                        href={`/equipment/${equipment._id}`}
+                        onClick={(event) => {
+                            if (
+                                event.button !== 0 ||
+                                event.metaKey ||
+                                event.ctrlKey ||
+                                event.shiftKey ||
+                                event.altKey
+                            ) {
+                                return;
+                            }
+
+                            sessionStorage.setItem(
+                                EQUIPMENT_RETURN_PATH_KEY,
+                                window.location.pathname,
+                            );
+                            sessionStorage.setItem(
+                                EQUIPMENT_RETURN_SCROLL_KEY,
+                                String(window.scrollY),
+                            );
+                        }}
+                    >
                         View Details
 
                         <ArrowUpRight

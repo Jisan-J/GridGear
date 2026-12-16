@@ -3,22 +3,16 @@ import Image from "next/image";
 
 import { EquipmentDataType } from "@/lib/eqtype";
 
+import { EquipmentBackButton } from "@/components/equipment-back-button";
+import { EquipmentBookingPanel } from "@/components/equipment-booking-panel";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 
 import {
     MapPin,
-    Package,
-    CalendarDays,
-    UserRound,
     Mail,
     Phone,
     ShieldCheck,
-    Clock,
-    Zap,
 } from "lucide-react";
 
 
@@ -34,6 +28,10 @@ const EquipmentDetails = ({
         <section className="equipment-detail-page min-h-screen py-10">
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div className="mb-6">
+                    <EquipmentBackButton />
+                </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
 
@@ -272,196 +270,7 @@ const EquipmentDetails = ({
 
                     {/* RIGHT SIDE - RENTAL BOOKING */}
                     <div className="lg:col-span-1">
-
-                        <Card className="equipment-booking-card lg:sticky lg:top-24 rounded-2xl overflow-hidden">
-
-                            <CardContent className="p-5 sm:p-6 space-y-5">
-
-                                {/* Price */}
-                                <div className="flex items-center justify-between gap-2">
-
-                                    <div>
-                                        <p className="text-2xl font-extrabold text-cyan-400">
-                                            ৳{equipment.rentalPrice.toLocaleString("en-BD")}
-                                        </p>
-
-                                        <p className="text-xs text-[#A1A1AA]">
-                                            Per {equipment.rentalType.toLowerCase()}
-                                        </p>
-                                    </div>
-
-                                    <Badge className="bg-emerald-500/10 text-emerald-300 border border-emerald-400/20">
-                                        <Zap size={12} className="mr-1" />
-                                        Rent Now
-                                    </Badge>
-
-                                </div>
-
-
-                                {/* Booking Notice */}
-                                <div className="equipment-booking-note flex items-start gap-2 rounded-xl p-3">
-
-                                    <ShieldCheck size={17} className="text-purple-300 shrink-0 mt-0.5" />
-
-                                    <p className="text-xs leading-5 text-purple-200">
-                                        Complete the rental information to request this equipment.
-                                    </p>
-
-                                </div>
-
-
-                                {/* Rental Form */}
-                                <div className="space-y-4">
-
-                                    {/* Start Date */}
-                                    <div className="space-y-2">
-
-                                        <label className="text-sm font-semibold text-white flex items-center gap-2">
-                                            <CalendarDays size={15} className="text-cyan-400" />
-                                            Rental Start Date
-                                        </label>
-
-                                        <Input
-                                            type="date"
-                                            className="bg-[#09090B]/70 border-white/15 text-white scheme-dark"
-                                        />
-
-                                    </div>
-
-
-                                    {/* End Date */}
-                                    <div className="space-y-2">
-
-                                        <label className="text-sm font-semibold text-white flex items-center gap-2">
-                                            <CalendarDays size={15} className="text-cyan-400" />
-                                            Rental End Date
-                                        </label>
-
-                                        <Input
-                                            type="date"
-                                            className="bg-[#09090B]/70 border-white/15 text-white scheme-dark"
-                                        />
-
-                                    </div>
-
-
-                                    {/* Quantity */}
-                                    <div className="space-y-2">
-
-                                        <label className="text-sm font-semibold text-white flex items-center gap-2">
-                                            <Package size={15} className="text-cyan-400" />
-                                            Quantity (Max: {equipment.availableQuantity})
-                                        </label>
-
-                                        <Input
-                                            type="number"
-                                            min={1}
-                                            max={equipment.availableQuantity}
-                                            defaultValue={1}
-                                            className="bg-[#09090B]/70 border-white/15 text-white"
-                                        />
-
-                                    </div>
-
-
-                                    {/* Contact Phone */}
-                                    <div className="space-y-2">
-
-                                        <label className="text-sm font-semibold text-white">
-                                            Contact Phone
-                                        </label>
-
-                                        <Input
-                                            type="tel"
-                                            placeholder="Enter your phone number"
-                                            className="bg-[#09090B]/70 border-white/15 text-white placeholder:text-[#71717A]"
-                                        />
-
-                                    </div>
-
-
-                                    {/* Delivery Address */}
-                                    <div className="space-y-2">
-
-                                        <label className="text-sm font-semibold text-white">
-                                            Delivery Address
-                                        </label>
-
-                                        <Textarea
-                                            placeholder="Enter your delivery address..."
-                                            rows={2}
-                                            className="bg-[#09090B]/70 border-white/15 text-white resize-none placeholder:text-[#71717A]"
-                                        />
-
-                                    </div>
-
-
-                                    {/* Special Instructions */}
-                                    <div className="space-y-2">
-
-                                        <label className="text-sm font-semibold text-white">
-                                            Special Instructions (Optional)
-                                        </label>
-
-                                        <Textarea
-                                            placeholder="Delivery instructions, operator needed, etc."
-                                            rows={3}
-                                            className="bg-[#09090B]/70 border-white/15 text-white resize-none placeholder:text-[#71717A]"
-                                        />
-
-                                    </div>
-
-                                </div>
-
-
-                                {/* Price Summary */}
-                                <div className="equipment-detail-tile equipment-price-summary rounded-xl p-4 space-y-3">
-
-                                    <div className="flex items-center justify-between text-sm">
-                                        <span className="text-[#A1A1AA]">
-                                            Rental Rate
-                                        </span>
-
-                                        <span className="text-white font-medium">
-                                            ৳{equipment.rentalPrice.toLocaleString("en-BD")} / {equipment.rentalType}
-                                        </span>
-                                    </div>
-
-                                    <div className="border-t border-white/10" />
-
-                                    <div className="flex items-center justify-between">
-                                        <span className="font-bold text-white">
-                                            Price Per Unit
-                                        </span>
-
-                                        <span className="text-xl font-extrabold text-cyan-400">
-                                            ৳{equipment.rentalPrice.toLocaleString("en-BD")}
-                                        </span>
-                                    </div>
-
-                                </div>
-
-
-                                {/* Request Button */}
-                                <Button
-                                    type="button"
-                                    disabled={!isAvailable || equipment.availableQuantity <= 0}
-                                    className="equipment-request-button w-full h-12 rounded-xl text-white font-bold disabled:opacity-50"
-                                >
-                                    <CalendarDays size={17} className="mr-2" />
-                                    Request Rental
-                                </Button>
-
-
-                                <p className="text-center text-xs text-[#A1A1AA]">
-                                    <ShieldCheck size={13} className="inline mr-1 text-emerald-400" />
-                                    Secure equipment rental experience
-                                </p>
-
-                            </CardContent>
-
-                        </Card>
-
+                        <EquipmentBookingPanel equipment={equipment} />
                     </div>
 
                 </div>
